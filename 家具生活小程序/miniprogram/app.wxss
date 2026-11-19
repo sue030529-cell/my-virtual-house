@@ -1,0 +1,5 @@
+page { background: #f6f7fb; color: #172033; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+.page { padding: 36rpx 32rpx 64rpx; }
+.muted { color: #7b8497; font-size: 26rpx; line-height: 1.6; }
+.card { background: #fff; border: 1rpx solid #e8eaf1; border-radius: 24rpx; padding: 28rpx; margin-top: 20rpx; }
+.primary-btn { background: #5148e5; color: #fff; border-radius: 16rpx; font-size: 29rpx; font-weight: 600; }

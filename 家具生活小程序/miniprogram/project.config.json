@@ -1,0 +1,10 @@
+{
+  "description": "找到 FindIt 微信小程序基础版",
+  "packOptions": { "ignore": [{ "type": "folder", "value": "node_modules" }] },
+  "setting": { "urlCheck": true, "es6": true, "enhance": true, "postcss": true, "minified": true },
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "libVersion": "latest",
+  "projectname": "findit-miniprogram",
+  "miniprogramRoot": "./"
+}

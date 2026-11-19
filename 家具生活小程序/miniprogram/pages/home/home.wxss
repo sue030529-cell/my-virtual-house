@@ -1,0 +1,18 @@
+.intro { padding: 18rpx 2rpx 28rpx; }
+.eyebrow { color: #5148e5; font-size: 22rpx; font-weight: 700; letter-spacing: 2rpx; margin-bottom: 12rpx; }
+.title { font-size: 42rpx; font-weight: 750; margin-bottom: 8rpx; }
+.summary { display: flex; align-items: center; justify-content: space-between; margin: 0 0 26rpx; }
+.count { font-size: 46rpx; font-weight: 750; }
+.privacy { color: #43836b; font-size: 22rpx; background: #eff9f4; padding: 12rpx 16rpx; border-radius: 40rpx; }
+.lock { margin-right: 8rpx; }
+.section-head { display: flex; justify-content: space-between; align-items: center; font-size: 30rpx; font-weight: 700; margin: 38rpx 2rpx 6rpx; }
+.loading { text-align: center; padding: 50rpx 0; }
+.empty { text-align: center; padding: 54rpx 32rpx; }
+.empty-icon { font-size: 56rpx; margin-bottom: 14rpx; }
+.empty-title { font-weight: 700; font-size: 30rpx; margin-bottom: 8rpx; }
+.text-btn { background: transparent; color: #5148e5; font-size: 26rpx; margin-top: 20rpx; }
+.text-btn::after { border: 0; }
+.item { display: flex; align-items: center; justify-content: space-between; }
+.item-name { font-size: 29rpx; font-weight: 700; margin-bottom: 8rpx; }
+.delete { color: #9a5960; font-size: 23rpx; padding: 12rpx; }
+.footnote { color: #8a91a1; font-size: 22rpx; line-height: 1.6; margin: 34rpx 8rpx; }

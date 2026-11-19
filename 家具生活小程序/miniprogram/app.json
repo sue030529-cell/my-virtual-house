@@ -1,0 +1,11 @@
+{
+  "pages": ["pages/home/home", "pages/add/add"],
+  "window": {
+    "navigationBarTitleText": "找到 FindIt",
+    "navigationBarBackgroundColor": "#f8f9fc",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f8f9fc"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,5132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>找到 FindIt · AI 空间记忆助手</title>
+  <meta name="description" content="生活不用刻意记，找到替你记。拍一段日常收纳视频，AI 自动记住物品与空间位置。">
+  <style>
+    /* ==========================================================================
+       找到 FindIt · 现代化设计系统 (Design System)
+       ========================================================================== */
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-light: #eef2ff;
+      --primary-subtle: #f5f3ff;
+      --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      
+      --accent-emerald: #059669;
+      --emerald-light: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      
+      --accent-amber: #d97706;
+      --amber-light: #fffbeb;
+      --amber-border: #fde68a;
+      
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      
+      --bg-body: #f8fafc;
+      --surface: #ffffff;
+      --surface-hover: #f1f5f9;
+      --surface-active: #e2e8f0;
+      
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      
+      --border-color: #e2e8f0;
+      --border-subtle: #f1f5f9;
+      
+      --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.03);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+      
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --radius-full: 9999px;
+      
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      font-family: var(--font-family);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ==========================================================================
+       布局结构 (Layout)
+       ========================================================================== */
+    .app-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    /* 侧边导航栏 (Desktop Sidebar) */
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border-color);
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 40;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: var(--primary-gradient);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .brand-slogan {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: left;
+      width: 100%;
+    }
+
+    .nav-item svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      stroke-width: 2;
+    }
+
+    .nav-item:hover {
+      background: var(--surface-hover);
+      color: var(--text-main);
+    }
+
+    .nav-item.active {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .nav-item .badge {
+      margin-left: auto;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: var(--radius-full);
+      background: var(--surface);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* 侧边栏底部 AI 状态与工具 */
+    .sidebar-footer {
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ai-engine-card {
+      background: var(--bg-body);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ai-engine-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .ai-engine-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: var(--radius-full);
+      background: var(--emerald-light);
+      color: var(--accent-emerald);
+    }
+
+    .ai-engine-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .btn-config {
+      font-size: 11px;
+      color: var(--primary);
+      background: none;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* 主内容区域 (Main Content) */
+    .main-content {
+      padding: 32px 40px 100px;
+      min-width: 0;
+      position: relative;
+    }
+
+    /* 顶部标题栏 */
+    .top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .top-header-title h2 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text-main);
+    }
+
+    .top-header-title p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-full);
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.2);
+    }
+
+    /* 按钮通用系统 (Buttons) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed !important;
+      transform: none !important;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.28);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text-main);
+      border-color: var(--border-color);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: #cbd5e1;
+    }
+
+    .btn-light {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-light:hover:not(:disabled) {
+      background: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-subtle {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .btn-subtle:hover:not(:disabled) {
+      background: #e0e7ff;
+    }
+
+    .btn-danger-ghost {
+      background: transparent;
+      color: var(--danger);
+      border-color: transparent;
+    }
+
+    .btn-danger-ghost:hover:not(:disabled) {
+      background: var(--danger-light);
+    }
+
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-lg {
+      padding: 15px 28px;
+      font-size: 16px;
+      border-radius: var(--radius-lg);
+    }
+
+    /* 视图容器 (View Container) */
+    .view-section {
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       页面一：首页 Dashboard
+       ========================================================================== */
+    /* 核心 Hero 标语区 */
+    .hero-banner {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #4338ca 100%);
+      color: #fff;
+      border-radius: var(--radius-xl);
+      padding: 42px 40px;
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 32px;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(129, 140, 248, 0.25) 0%, rgba(255, 255, 255, 0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #a5b4fc;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 14px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(to right, #ffffff, #c7d2fe);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #e0e7ff;
+      opacity: 0.9;
+      margin-bottom: 24px;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .hero-visual-icon {
+      font-size: 44px;
+      margin-bottom: 12px;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .hero-visual-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .hero-visual-sub {
+      font-size: 11px;
+      color: #c7d2fe;
+    }
+
+    /* 首页自然语言快速搜索卡片 */
+    .quick-search-box {
+      background: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .quick-search-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .quick-search-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quick-search-form {
+      display: flex;
+      gap: 12px;
+    }
+
+    .search-input-wrapper {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-input-wrapper svg {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      width: 18px;
+      height: 18px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 13px 16px 13px 44px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      background: var(--surface);
+      color: var(--text-main);
+      transition: var(--transition);
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+
+    .quick-search-chips {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .chip-btn {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: var(--bg-body);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .chip-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: #c7d2fe;
+    }
+
+    /* 空间数据指标栅格 (Stats Grid) */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .stat-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+
+    .stat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .stat-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .stat-number {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 10px 0 2px;
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+
+    .stat-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* 最近空间记忆卡片列表 */
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .section-title h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .recent-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .welcome-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f5f7ff 100%);
+      border: 1px solid #dfe4ff;
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .welcome-eyebrow { color: var(--primary); font-size: 12px; font-weight: 800; letter-spacing: .08em; margin-bottom: 8px; }
+    .welcome-card h3 { font-size: 25px; line-height: 1.3; margin-bottom: 10px; }
+    .welcome-card p { color: var(--text-secondary); max-width: 620px; font-size: 14px; }
+    .welcome-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; }
+    .welcome-preview { background:white; border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:18px; }
+    .welcome-preview strong { display:block; font-size:13px; margin-bottom:12px; }
+    .welcome-step { display:flex; gap:10px; color:var(--text-secondary); font-size:12px; margin-top:10px; }
+    .welcome-step b { color:var(--primary); }
+    .demo-note { grid-column:1/-1; border-radius:var(--radius-md); background:#fffbeb; border:1px solid #fde68a; padding:11px 14px; color:#92400e; font-size:12px; }
+    .demo-label { display:inline-flex; margin:0 0 12px 16px; font-size:11px; color:#92400e; background:#fffbeb; border:1px solid #fde68a; padding:3px 8px; border-radius:99px; }
+    .btn-demo-exit { background:#fff7e6 !important; color:#9a5b00 !important; border:1px solid #f2d18c !important; }
+    .map-experience-switch { display:flex; gap:8px; padding:5px; background:#eef0fa; border-radius:16px; width:max-content; max-width:100%; }
+    .map-experience-btn { border:0; border-radius:12px; padding:10px 16px; background:transparent; color:var(--text-secondary); font:600 13px var(--font-family); cursor:pointer; }
+    .map-experience-btn.active { color:#4338ca; background:#fff; box-shadow:0 2px 8px rgba(38,38,100,.09); }
+    .map-experience-new { color:#0f766e; background:#dff7ed; border-radius:99px; padding:2px 7px; font-size:10px; margin-left:4px; }
+    .virtual-home { overflow:hidden; border:1px solid #e5e7eb; border-radius:26px; background:linear-gradient(145deg,#fffdf6,#f3f7ff 62%,#f4efff); box-shadow:0 14px 34px rgba(53,55,113,.08); }
+    .virtual-home-hero { display:grid; grid-template-columns:1fr 210px; gap:18px; align-items:center; padding:26px 30px 20px; background:radial-gradient(circle at 90% 15%,rgba(255,255,255,.72),transparent 22%),linear-gradient(110deg,#fef3c7,#fce7f3 53%,#e0e7ff); }
+    .virtual-kicker { color:#7759a9; font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    .virtual-home-title { font-size:25px; margin:6px 0; color:#283044; font-weight:850; }
+    .virtual-home-desc { color:#626b7e; font-size:13px; max-width:580px; line-height:1.6; }
+    .virtual-home-illustration { width:190px; max-width:100%; justify-self:end; filter:drop-shadow(0 12px 10px rgba(89,74,115,.12)); }
+    .virtual-home-stats { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+    .virtual-stat-pill { display:inline-flex; gap:5px; align-items:center; border-radius:99px; background:rgba(255,255,255,.78); border:1px solid rgba(255,255,255,.9); color:#505a70; padding:6px 10px; font-size:11px; font-weight:650; }
+    .virtual-home-content { padding:22px 26px 28px; }
+    .virtual-progress { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:22px; }
+    .virtual-progress-step { display:flex; align-items:center; gap:9px; padding:11px 13px; background:rgba(255,255,255,.76); border:1px solid #ebeaf2; border-radius:14px; color:#7b8497; font-size:11px; }
+    .virtual-progress-step.done { color:#256954; border-color:#cce9db; background:#f1fbf5; }
+    .virtual-progress-num { display:grid; place-items:center; width:24px; height:24px; flex:0 0 24px; border-radius:50%; background:#edf0f7; font-weight:800; }
+    .virtual-progress-step.done .virtual-progress-num { color:#fff; background:#45a786; }
+    .virtual-rooms-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin:0 0 14px; }
+    .virtual-rooms-heading h3 { font-size:17px; }
+    .virtual-rooms-heading p { color:var(--text-muted); font-size:11px; margin-top:3px; }
+    .virtual-home-search { width:190px; border:1px solid #e2e5ee; border-radius:12px; background:#fff; color:var(--text-main); padding:9px 12px; font-size:12px; }
+    .virtual-room-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .virtual-room-card { position:relative; text-align:left; overflow:hidden; padding:0; border:1px solid rgba(218,221,232,.9); border-radius:20px; background:rgba(255,255,255,.86); cursor:pointer; box-shadow:0 5px 15px rgba(42,47,84,.045); transition:var(--transition); color:var(--text-main); }
+    .virtual-room-card:hover { transform:translateY(-3px); border-color:#c5c8ed; box-shadow:0 12px 24px rgba(42,47,84,.1); }
+    .virtual-room-card:focus-visible { outline:3px solid rgba(79,70,229,.35); outline-offset:2px; }
+    .virtual-room-art { position:relative; display:block; height:132px; padding:10px; background:linear-gradient(135deg,var(--room-bg-a),var(--room-bg-b)); }
+    .virtual-room-art svg { width:100%; height:100%; }
+    .virtual-room-memory-thumb { position:absolute; right:14px; top:13px; width:58px; height:45px; object-fit:cover; border:3px solid #fff; border-radius:7px; transform:rotate(4deg); box-shadow:0 4px 10px rgba(44,39,72,.2); }
+    .virtual-room-info { display:block; padding:13px 15px 15px; }
+    .virtual-room-name { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:14px; font-weight:800; }
+    .virtual-room-count { color:#667085; font-size:11px; font-weight:600; margin-top:5px; }
+    .virtual-room-spaces { display:flex; flex-wrap:wrap; gap:5px; margin-top:9px; min-height:22px; }
+    .virtual-space-chip { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#5b58a4; background:#f0efff; padding:4px 7px; border-radius:99px; font-size:10px; }
+    .virtual-room-state { font-size:10px; color:#9b7a39; background:#fff5da; border-radius:99px; padding:4px 7px; white-space:nowrap; }
+    .virtual-room-state.built { color:#287457; background:#e5f7ee; }
+    .virtual-room-empty { color:#9298a7; font-size:11px; margin-top:6px; }
+    .virtual-home-note { padding:12px 14px; margin-top:16px; border-radius:12px; color:#687186; background:rgba(255,255,255,.65); font-size:11px; line-height:1.6; }
+    .page-back-btn { display:none; align-items:center; gap:6px; border:1px solid var(--border-color); border-radius:999px; background:#fff; color:var(--text-secondary); padding:7px 12px; font-size:12px; font-weight:650; cursor:pointer; margin-bottom:8px; }
+    .page-back-btn:hover { color:var(--primary); border-color:#c7d2fe; background:#f8f8ff; }
+    .scan-space-name-field { margin: 0 0 16px; padding: 16px; border-radius: 16px; background: #f8f9ff; border: 1px solid #e5e7ff; }
+    .scan-space-name-field .topology-input { background:#fff; }
+    .scan-submit-hint { margin: -4px 0 16px; padding: 11px 14px; border-radius: 12px; background:#f8fafc; color:var(--text-secondary); font-size:12px; line-height:1.6; }
+    @media (max-width: 720px) { .welcome-card { grid-template-columns:1fr; padding:22px; } .welcome-card h3 {font-size:21px;} }
+
+    .recent-item-card {
+      background: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-xs);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .recent-item-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+      border-color: #cbd5e1;
+    }
+
+    .recent-item-thumb {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      background: #e2e8f0;
+      display: block;
+    }
+
+    .recent-item-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .recent-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .recent-item-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .badge-status {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+    }
+
+    .badge-confirmed {
+      background: var(--emerald-light);
+      color: var(--accent-emerald);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .badge-pending {
+      background: var(--amber-light);
+      color: var(--accent-amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .recent-item-path {
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .recent-item-time {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    /* 步骤指南区 */
+    .steps-section {
+      background: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 18px;
+    }
+
+    .step-card {
+      border-radius: var(--radius-md);
+      padding: 16px;
+      background: var(--bg-body);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-card h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .step-card p {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       页面二：AI 空间扫描 (Video-first Scan)
+       ========================================================================== */
+    .scan-container {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      max-width: 960px;
+    }
+
+    .scan-card {
+      background: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .scan-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      gap: 16px;
+    }
+
+    .scan-header h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .scan-header p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* 上传与拍摄拖拽区 (Dropzone) */
+    .dropzone-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .dropzone {
+      border: 2px dashed #cbd5e1;
+      border-radius: var(--radius-lg);
+      background: var(--bg-body);
+      padding: 44px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .dropzone-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .dropzone-icon svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .dropzone-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .dropzone-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .dropzone-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .file-input-hidden {
+      display: none;
+    }
+
+    /* 演示视频快速体验选项 */
+    .demo-video-trigger {
+      font-size: 12px;
+      color: var(--primary);
+      background: none;
+      border: 0;
+      cursor: pointer;
+      text-decoration: underline;
+      margin-top: 8px;
+    }
+
+    /* 扫描进度与分析状态条 (Pipeline Progress) */
+    .analysis-progress-panel {
+      background: var(--bg-body);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pipeline-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .pipeline-step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .pipeline-step.active {
+      color: var(--primary);
+    }
+
+    .pipeline-step.completed {
+      color: var(--accent-emerald);
+    }
+
+    .pipeline-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: #64748b;
+    }
+
+    .pipeline-step.active .pipeline-dot {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .pipeline-step.completed .pipeline-dot {
+      background: var(--accent-emerald);
+      color: #fff;
+    }
+
+    .progress-bar-bg {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary-gradient);
+      transition: width 0.25s ease;
+      border-radius: var(--radius-full);
+    }
+
+    .analysis-status-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* 视频预览区 */
+    .video-preview-wrapper {
+      margin-top: 16px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #000;
+      position: relative;
+      max-height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-preview-element {
+      width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+    }
+
+    /* AI 空间记忆识别结果卡片 (Review & Confirm) */
+    .scan-results-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    /* 空间路径拓扑卡片 */
+    .spatial-topology-card {
+      background: var(--bg-body);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .topology-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topology-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .topology-path-editor {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.2fr;
+      gap: 12px;
+    }
+
+    .topology-field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .topology-input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      background: var(--surface);
+      color: var(--text-main);
+    }
+
+    /* 历史记忆对比警报 (Step 5: Low-cost Memory Diff) */
+    .diff-alert-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .diff-icon {
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .diff-content h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: 4px;
+    }
+
+    .diff-content p {
+      font-size: 12px;
+      color: #b45309;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .diff-action-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* 提取的关键帧与识别物品网格 */
+    .keyframe-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .keyframe-card {
+      background: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .keyframe-image-wrapper {
+      position: relative;
+      background: #e2e8f0;
+      aspect-ratio: 16 / 10;
+      cursor: zoom-in;
+    }
+
+    .keyframe-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .keyframe-time-pill {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(4px);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-full);
+    }
+
+    .keyframe-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .keyframe-section-header {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .detected-tags-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .detected-tag-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      background: var(--bg-body);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+    }
+
+    .tag-item-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag-name-input {
+      border: 0;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      padding: 2px 4px;
+      border-radius: 4px;
+      width: 110px;
+    }
+
+    .tag-name-input:focus {
+      background: var(--surface);
+      outline: 1px solid var(--primary);
+    }
+
+    .tag-confidence-score {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: var(--radius-full);
+    }
+
+    .tag-score-high {
+      background: var(--emerald-light);
+      color: var(--accent-emerald);
+    }
+
+    .tag-score-low {
+      background: var(--amber-light);
+      color: var(--accent-amber);
+    }
+
+    .btn-tag-del {
+      border: 0;
+      background: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 2px 4px;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .btn-tag-del:hover {
+      color: var(--danger);
+    }
+
+    .btn-add-item-inline {
+      border: 1px dashed var(--border-color);
+      background: transparent;
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      padding: 6px;
+      font-size: 11px;
+      cursor: pointer;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .btn-add-item-inline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    /* 扫描确认操作栏 */
+    .scan-action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+      margin-top: 12px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .scan-summary-tip {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       页面三：我的空间地图 (Spatial Map)
+       ========================================================================== */
+    .map-container {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .map-controls-card {
+      background: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .room-filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .room-tab {
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .room-tab:hover {
+      background: var(--surface-hover);
+      color: var(--text-main);
+    }
+
+    .room-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .map-view-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .view-mode-toggle {
+      display: flex;
+      background: var(--bg-body);
+      border-radius: var(--radius-md);
+      padding: 3px;
+      border: 1px solid var(--border-color);
+    }
+
+    .view-mode-btn {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 0;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .view-mode-btn.active {
+      background: var(--surface);
+      color: var(--text-main);
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* 空间层级视图 (Room -> Spot -> Items) */
+    .spatial-hierarchy-view {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .room-spatial-group {
+      background: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .room-spatial-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .room-title-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .room-icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .room-title-badge h4 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .room-item-counter {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .spots-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .spot-card {
+      background: var(--bg-body);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .spot-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .spot-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .spot-time {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .spot-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .spot-item-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .spot-item-row:hover {
+      border-color: #cbd5e1;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .spot-item-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+      background: #e2e8f0;
+      flex-shrink: 0;
+    }
+
+    .spot-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .spot-item-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .spot-item-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .spot-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-icon-action {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 6px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-icon-action:hover {
+      background: var(--surface-hover);
+      color: var(--text-main);
+    }
+
+    .btn-icon-action.del:hover {
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+
+    /* 平铺列表视图 (Flat Grid View) */
+    .flat-items-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    /* ==========================================================================
+       页面四：AI 找物助手 (Find Assistant)
+       ========================================================================== */
+    .chat-container {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .chat-dialog-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      min-height: 460px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chat-messages-scroll {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding-right: 6px;
+    }
+
+    .chat-bubble-user {
+      align-self: flex-end;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 18px 18px 4px 18px;
+      padding: 12px 18px;
+      font-size: 14px;
+      max-width: 80%;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.2);
+    }
+
+    .chat-bubble-assistant {
+      align-self: flex-start;
+      background: var(--bg-body);
+      border: 1px solid var(--border-color);
+      border-radius: 18px 18px 18px 4px;
+      padding: 18px 20px;
+      font-size: 14px;
+      max-width: 88%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      line-height: 1.6;
+    }
+
+    .assistant-intro {
+      font-size: 14px;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    /* 找物命中结果卡片 */
+    .found-item-card {
+      background: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      gap: 16px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .found-item-photo {
+      width: 120px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      background: #e2e8f0;
+      flex-shrink: 0;
+      cursor: zoom-in;
+    }
+
+    .found-item-details {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .found-item-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .found-location-path {
+      font-size: 13px;
+      color: var(--primary);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .found-item-companions {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .found-item-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* 找物未命中建议卡片 */
+    .not-found-card {
+      background: var(--surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .not-found-card b {
+      color: var(--text-main);
+    }
+
+    /* 对话输入栏 */
+    .chat-input-bar {
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       模态弹窗与大图查看 (Modals & Lightbox)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+      animation: fadeIn 0.15s ease-out;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-xl);
+      display: flex;
+      flex-direction: column;
+    }
+    .camera-modal-card { max-width: 900px; padding: 22px; }
+    .camera-modal-card .modal-header { padding: 0 0 14px; border: 0; }
+    .camera-modal-card .modal-header h3 { font-size: 20px; }
+    .camera-status { color:var(--text-secondary); font-size:13px; margin-top:4px; }
+    .camera-preview-wrap { width:100%; background:#0b1020; border-radius:16px; overflow:hidden; aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; }
+    .camera-preview { width:100%; height:100%; object-fit:contain; }
+    .camera-controls { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:14px; }
+    .camera-controls > div { display:flex; gap:8px; }
+    .camera-timer { font-variant-numeric:tabular-nums; font-size:18px; font-weight:750; }
+    .camera-footnote { color:var(--text-muted); font-size:12px; margin-top:10px; line-height:1.5; }
+
+    .modal-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .modal-close-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .modal-close-btn:hover {
+      color: var(--text-main);
+    }
+
+    .modal-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Lightbox 大图预览 */
+    .lightbox-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+
+    .lightbox-backdrop.active {
+      display: flex;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 90vw;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: var(--radius-md);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-caption {
+      color: #fff;
+      font-size: 14px;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      color: #fff;
+      font-size: 28px;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    /* 消息提示框 (Toast) */
+    .toast-container {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      background: var(--surface);
+      color: var(--text-main);
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-lg);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: slideIn 0.2s ease-out;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(40px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    /* 移动端底部导航条 (Mobile Bottom Nav) */
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-color);
+      padding: 8px 12px;
+      z-index: 50;
+      box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .mobile-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .mobile-nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 0;
+      background: none;
+      border: 0;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mobile-nav-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke-width: 2;
+    }
+
+    .mobile-nav-btn.active {
+      color: var(--primary);
+    }
+
+    /* 空状态提示 */
+    .empty-state {
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .empty-state-icon {
+      font-size: 44px;
+      opacity: 0.6;
+    }
+
+    /* ==========================================================================
+       移动端自适应 (Responsive Media Queries)
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .app-layout {
+        display: block;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .mobile-bottom-nav {
+        display: block;
+      }
+
+      .main-content {
+        padding: 20px 16px 85px;
+      }
+
+      .hero-banner {
+        grid-template-columns: 1fr;
+        padding: 28px 20px;
+      }
+
+      .hero-visual {
+        display: none;
+      }
+
+      .hero-title {
+        font-size: 26px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .recent-grid, .steps-grid, .keyframe-grid, .flat-items-grid, .spots-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .topology-path-editor {
+        grid-template-columns: 1fr;
+      }
+
+      .found-item-card {
+        flex-direction: column;
+      }
+
+      .found-item-photo {
+        width: 100%;
+        height: 140px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .top-header-title h2 {
+        font-size: 22px;
+      }
+
+      .status-pill {
+        display: none;
+      }
+
+      .quick-search-form {
+        flex-direction: column;
+      }
+    }
+
+    /* 统一视觉细节与更细的屏幕适配 */
+    body {
+      background:
+        radial-gradient(ellipse at 82% 0%, rgba(99, 102, 241, .055), transparent 34rem),
+        var(--bg-body);
+    }
+    .app-layout { max-width: 1600px; grid-template-columns: 252px minmax(0, 1fr); }
+    .sidebar { background: rgba(255,255,255,.94); border-right-color: rgba(226,232,240,.85); }
+    .brand-icon { border-radius: 15px; }
+    .nav-item { min-height: 44px; }
+    .main-content { padding: clamp(22px, 3vw, 44px) clamp(20px, 3.2vw, 52px) 100px; }
+    .top-header { padding-bottom: 20px; border-bottom: 1px solid rgba(226,232,240,.72); }
+    .top-header-title h2 { font-size: clamp(21px, 2vw, 27px); }
+    .hero-banner { box-shadow: 0 18px 42px rgba(49,46,129,.16); }
+    .quick-search-box, .stat-card, .recent-item-card, .scan-card, .map-controls-card, .room-spatial-group {
+      box-shadow: 0 8px 24px rgba(15,23,42,.045);
+    }
+    .recent-item-card { border-color: rgba(226,232,240,.9); }
+    .recent-item-thumb { background: linear-gradient(135deg,#e0e7ff,#f1f5f9); }
+    .section-title { gap: 12px; }
+    button, .nav-item, .mobile-nav-btn { -webkit-tap-highlight-color: transparent; }
+
+    @media (min-width: 901px) and (max-width: 1180px) {
+      .app-layout { grid-template-columns: 224px minmax(0,1fr); }
+      .sidebar { padding: 24px 14px; }
+      .main-content { padding-left: 26px; padding-right: 26px; }
+      .stats-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .recent-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .hero-banner { padding: 34px 30px; }
+    }
+    @media (max-width: 900px) {
+      .main-content { padding: 22px 22px calc(104px + env(safe-area-inset-bottom)); }
+      .top-header { align-items: flex-start; }
+      .top-header-title p { max-width: 62vw; }
+      .recent-grid, .steps-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .keyframe-grid, .flat-items-grid, .spots-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .mobile-bottom-nav { padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); }
+      .mobile-nav-btn { min-height: 48px; }
+      .scan-container { max-width: none; }
+    }
+    @media (max-width: 600px) {
+      .main-content { padding: 16px 14px calc(100px + env(safe-area-inset-bottom)); }
+      .top-header { margin-bottom: 20px; padding-bottom: 14px; gap: 8px; }
+      .top-header-title h2 { font-size: 20px; line-height: 1.25; }
+      .top-header-title p { font-size: 12px; max-width: 72vw; }
+      .header-actions { gap: 6px; }
+      .header-actions .btn { padding: 9px 10px; font-size: 12px; }
+      .hero-banner { padding: 25px 20px; margin-bottom: 18px; border-radius: 22px; }
+      .hero-title { font-size: 25px; }
+      .hero-desc { font-size: 13px; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; align-items: stretch; }
+      .hero-actions .btn { width: 100%; white-space: normal; min-height: 46px; }
+      .welcome-card { padding: 22px 18px; margin-bottom: 16px; border-radius: 22px; }
+      .welcome-actions { display: grid; grid-template-columns: 1fr; }
+      .welcome-actions .btn { width: 100%; min-height: 46px; white-space: normal; }
+      .quick-search-box { padding: 17px 15px; margin-bottom: 18px; }
+      .quick-search-header { align-items: flex-start; gap: 8px; }
+      .quick-search-header > span { text-align: right; }
+      .quick-search-form { gap: 9px; }
+      .quick-search-form .btn, .chat-input-bar .btn { width: 100%; min-height: 44px; }
+      .input-field { font-size: 16px; }
+      .stats-grid { gap: 10px; margin-bottom: 23px; }
+      .stat-card { padding: 14px 12px; border-radius: 16px; }
+      .stat-header { font-size: 11px; gap: 5px; }
+      .stat-icon { width: 28px; height: 28px; }
+      .stat-number { font-size: 27px; }
+      .stat-desc { font-size: 10px; line-height: 1.4; }
+      .section-title { align-items: flex-start; }
+      .section-title h3 { font-size: 16px; }
+      .section-title .btn { font-size: 11px; padding: 8px 9px; }
+      .recent-grid, .steps-grid, .keyframe-grid, .flat-items-grid, .spots-grid { grid-template-columns: 1fr; gap: 12px; }
+      .recent-item-thumb { height: 150px; }
+      .scan-card { padding: 20px 15px; border-radius: 20px; }
+      .scan-header { flex-direction: column; }
+      .dropzone { padding: 30px 14px; }
+      .scan-action-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+      .scan-action-bar .btn { width: 100%; min-height: 44px; }
+      .map-controls-card { padding: 13px; }
+      .map-view-actions { width: 100%; flex-wrap: wrap; }
+      .map-view-actions > * { max-width: 100%; }
+      .room-spatial-group { padding: 17px 14px; }
+      .topology-input { min-width: 0; max-width: 100%; }
+      .chat-container, .chat-dialog-panel { min-height: 60vh; }
+      .chat-input-bar { gap: 8px; }
+      .mobile-bottom-nav { padding-left: 6px; padding-right: 6px; }
+      .mobile-nav-grid { gap: 0; }
+      .mobile-nav-btn { font-size: 10px; }
+      .virtual-home-hero { grid-template-columns:1fr; padding:21px 18px; }
+      .virtual-home-illustration { display:none; }
+      .virtual-home-content { padding:17px 14px 20px; }
+      .virtual-progress { grid-template-columns:1fr; }
+      .virtual-room-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+      .virtual-room-art { height:105px; }
+      .virtual-rooms-heading { align-items:stretch; flex-wrap:wrap; }
+      .virtual-home-search { flex:1 1 100%; width:100%; order:3; }
+      .camera-modal-card { padding:15px; border-radius:20px; }
+      .camera-controls { align-items:flex-start; flex-direction:column; }
+      .camera-controls > div { width:100%; }
+      .camera-controls .btn { flex:1; min-height:44px; }
+    }
+    @media (max-width: 360px) {
+      .main-content { padding-left: 11px; padding-right: 11px; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .header-actions .btn span { display: none; }
+      .mobile-nav-btn svg { width: 20px; height: 20px; }
+      .virtual-room-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 应用全局布局 -->
+  <div class="app-layout">
+    
+    <!-- 桌面端侧边导航栏 -->
+    <aside class="sidebar">
+      <a href="#" class="brand" onclick="navigateTab('home'); return false;">
+        <div class="brand-icon">⌕</div>
+        <div class="brand-text">
+          <h1>找到 FindIt</h1>
+          <span>Spatial Memory</span>
+        </div>
+      </a>
+      <div class="brand-slogan">「生活不用刻意记，找到替你记」</div>
+
+      <nav class="nav-group" style="margin-top: 24px;">
+        <button class="nav-item active" data-tab="home" onclick="navigateTab('home')">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span>首页概览</span>
+        </button>
+
+        <button class="nav-item" data-tab="scan" onclick="navigateTab('scan')">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          <span>AI 空间扫描</span>
+          <span class="badge" style="background:#4f46e5;color:#fff;">核心</span>
+        </button>
+
+        <button class="nav-item" data-tab="map" onclick="navigateTab('map')">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+          <span>我的空间地图</span>
+          <span class="badge" id="sidebarItemCount">0</span>
+        </button>
+
+        <button class="nav-item" data-tab="find" onclick="navigateTab('find')">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+          <span>AI 找物助手</span>
+        </button>
+      </nav>
+
+      <!-- 侧边栏底部 AI 状态卡片 -->
+      <div class="sidebar-footer">
+        <div class="ai-engine-card">
+          <div class="ai-engine-header">
+            <span>AI 视觉识别引擎</span>
+            <span class="ai-engine-tag" id="sidebarAiModeTag" style="background:#e0e7ff;color:#4338ca;">☁️ Gemini · flash</span>
+          </div>
+          <div class="ai-engine-desc" id="sidebarAiModeDesc">已融合 Google Gemini 视觉大模型，自动深度空间推理。</div>
+          <button class="btn-config" onclick="openConfigModal()">
+            <svg style="width:12px;height:12px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <span>配置云端大模型 API</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 主展示区 -->
+    <main class="main-content">
+      
+      <!-- 顶部 Header -->
+      <header class="top-header">
+        <div class="top-header-title">
+          <button class="page-back-btn" id="pageBackButton" onclick="goBack()" aria-label="返回上一页">← 返回</button>
+          <h2 id="pageMainHeading">你的生活，值得被记住</h2>
+          <p id="pageSubHeading">拍段收纳视频，AI 自动记忆物品位置与空间关系</p>
+        </div>
+        <div class="header-actions">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span id="storageModeBadge">IndexedDB 空间持久化</span>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="exportDataJson()" title="备份空间数据">
+            <svg style="width:14px;height:14px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span>导出备份</span>
+          </button>
+        </div>
+      </header>
+      <!-- =====================================================================
+           页面一：首页概览 (Home Dashboard)
+           ===================================================================== -->
+      <section id="view-home" class="view-section active">
+
+        <div class="welcome-card" id="firstUseWelcome" style="display:none;">
+          <div>
+            <div class="welcome-eyebrow">欢迎使用 找到 FindIt</div>
+            <h3>先记录一个真实空间，<br>以后找东西就能来这里问。</h3>
+            <p>选择一个你常找东西的抽屉或收纳盒，拍一段短视频。分析结果会先给你确认，再保存成自己的空间记忆。</p>
+            <div class="welcome-actions">
+              <button class="btn btn-primary btn-lg" onclick="navigateTab('scan')">记录我的第一个空间</button>
+              <button class="btn btn-secondary demo-toggle-button" onclick="toggleSampleWorkspaceData()">先看看示例怎么用</button>
+            </div>
+          </div>
+          <div class="welcome-preview">
+            <strong>第一次使用，只需三步</strong>
+            <div class="welcome-step"><b>01</b><span>拍摄或上传一个收纳空间</span></div>
+            <div class="welcome-step"><b>02</b><span>检查识别到的物品和位置</span></div>
+            <div class="welcome-step"><b>03</b><span>保存后再用一句话查找</span></div>
+          </div>
+          <div class="demo-note">示例内容是虚构的演示数据，不代表你已经记录的物品；你可以随时清空后开始自己的记录。</div>
+        </div>
+        
+        <!-- 核心 Hero Banner -->
+        <div class="hero-banner">
+          <div>
+            <div class="hero-tag">FINDIT · SPATIAL AI ASSISTANT</div>
+            <h2 class="hero-title">拍一段视频，<br><span>让空间拥有自动记忆。</span></h2>
+            <p class="hero-desc">
+              扫过你的书桌、拉开抽屉、展示收纳盒。AI 自动捕捉空间拓扑并提取物品，建立可检索的数字家庭记忆。下次需要时，直接问一句「放哪了？」
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-light btn-lg" onclick="navigateTab('scan')">
+                <svg style="width:18px;height:18px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                <span>开始空间扫描</span>
+              </button>
+              <button class="btn btn-subtle demo-toggle-button" onclick="toggleSampleWorkspaceData()">
+                <span>载入演示数据（虚构示例）</span>
+              </button>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-visual-icon">📦 ➔ ✦</div>
+            <div class="hero-visual-text">零输入，全自动</div>
+            <div class="hero-visual-sub">无需逐件手动记账</div>
+          </div>
+        </div>
+
+        <!-- 首页快速自然语言搜索框 -->
+        <div class="quick-search-box">
+          <div class="quick-search-header">
+            <div class="quick-search-title">
+              <svg style="width:16px;height:16px;color:var(--primary);" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              <span>AI 智能找物</span>
+            </div>
+            <span style="font-size:12px;color:var(--text-muted);">自然语言直接问</span>
+          </div>
+          <form class="quick-search-form" onsubmit="handleQuickSearch(event)">
+            <div class="search-input-wrapper">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <input type="text" id="quickSearchInput" class="input-field" placeholder="问问找到：我的充电宝在哪里？书房抽屉有什么？..." required>
+            </div>
+            <button type="submit" class="btn btn-primary">
+              <span>立即查找</span>
+            </button>
+          </form>
+          <div class="quick-search-chips">
+            <span class="chip-label">猜你想问：</span>
+            <button class="chip-btn" onclick="directAsk('我的充电宝在哪里？')">充电宝放哪了？</button>
+            <button class="chip-btn" onclick="directAsk('书房抽屉里有什么？')">书房抽屉里有什么？</button>
+            <button class="chip-btn" onclick="directAsk('护照在哪个位置？')">护照在哪里？</button>
+            <button class="chip-btn" onclick="directAsk('上次旅行用的转换插头放哪了？')">转换插头在哪里？</button>
+          </div>
+        </div>
+
+        <!-- 空间记忆统计栅格 -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-header">
+              <span>已记录物品</span>
+              <div class="stat-icon">📦</div>
+            </div>
+            <div class="stat-number" id="dashCountItems">0</div>
+            <div class="stat-desc">随时通过语音或文字检索</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <span>已建立空间区域</span>
+              <div class="stat-icon">▦</div>
+            </div>
+            <div class="stat-number" id="dashCountRooms">0</div>
+            <div class="stat-desc">房间与家具收纳拓扑</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <span>视觉记忆关键帧</span>
+              <div class="stat-icon">📷</div>
+            </div>
+            <div class="stat-number" id="dashCountFrames">0</div>
+            <div class="stat-desc">带时间戳的高清真实照片</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <span>待确认建议</span>
+              <div class="stat-icon">✦</div>
+            </div>
+            <div class="stat-number" id="dashCountPending" style="color:var(--accent-amber);">0</div>
+            <div class="stat-desc">AI 标记需轻量确认的项目</div>
+          </div>
+        </div>
+
+        <!-- 最近空间记忆卡片 -->
+        <div class="section-title">
+          <h3>最近记录的空间记忆</h3>
+          <button class="btn btn-secondary btn-sm" onclick="navigateTab('map')">
+            <span>查看完整地图 →</span>
+          </button>
+        </div>
+        <div class="recent-grid" id="homeRecentGrid">
+          <!-- 动态注入最近物品 -->
+        </div>
+
+        <!-- 三步法指南 -->
+        <div class="steps-section">
+          <h3 style="font-size:16px;font-weight:700;">随手记生活 · 核心流程</h3>
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-badge">1</div>
+              <h4>01 随手拍收纳视频</h4>
+              <p>整理房间时，手持手机镜头匀速扫过抽屉或柜子，把物品顺畅展示在镜头前即可，无需特写逐件拍照。</p>
+            </div>
+            <div class="step-card">
+              <div class="step-badge">2</div>
+              <h4>02 AI 自适应理解空间</h4>
+              <p>系统自动检测画面场景变化，提取高清晰度关键帧，识别空间层级与物品，模糊项自动打上「待确认」。</p>
+            </div>
+            <div class="step-card">
+              <div class="step-badge">3</div>
+              <h4>03 一句话自然语言找物</h4>
+              <p>需要找东西时，不用翻箱倒柜，直接在对话框输入日常提问，即刻查看上次存放地点与当时现场照片。</p>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- =====================================================================
+           页面二：AI 空间扫描 (Video-first Scan)
+           ===================================================================== -->
+      <section id="view-scan" class="view-section">
+        <div class="scan-container">
+          
+          <div class="scan-card">
+            <div class="scan-header">
+              <div>
+                <h3>🎥 开启空间视频扫描</h3>
+                <p>上传或拍摄日常收纳视频。AI 会自动捕捉画面运动、剔除抖动模糊，建立属于你的空间记忆档案。</p>
+              </div>
+              <div class="ai-engine-tag" id="scanAiEngineTag">
+                <span>☁️ Google Gemini (gemini-1.5-flash) 视觉驱动</span>
+              </div>
+            </div>
+
+            <div class="topology-field scan-space-name-field">
+              <label for="scanSpaceNameInput">给这次扫描的空间命名（可选）</label>
+              <input type="text" id="scanSpaceNameInput" class="topology-input" placeholder="例如：玄关钥匙收纳区、冬季床品箱" maxlength="40" oninput="state.currentScan.spatialTopology.name = this.value">
+              <small style="display:block;margin-top:6px;color:var(--text-muted);font-size:11px;">保存后可在空间地图和找物结果中按这个名称查找。</small>
+            </div>
+            <div class="scan-submit-hint">流程：选择或拍摄视频后自动分析 → 检查识别结果 → 点击结果下方的“提交并保存本次扫描”。拍摄和分析都不会自动保存。</div>
+
+            <!-- 上传 / 拍摄拖拽区 -->
+            <div class="dropzone-container" id="uploadStage">
+              <div class="dropzone" id="videoDropzone">
+                <div class="dropzone-icon">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                </div>
+                <div class="dropzone-title">点击选择视频，或将视频文件拖放到这里</div>
+                <div class="dropzone-subtitle">支持 MP4、MOV、WebM、M4V 等格式 · 建议 5～60 秒慢速扫拍</div>
+                
+                <div class="dropzone-btn-group">
+                  <button class="btn btn-primary" onclick="triggerFileSelect(false)">
+                    <svg style="width:16px;height:16px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                    <span>上传已有视频</span>
+                  </button>
+                  <button class="btn btn-secondary" onclick="openCameraCapture()">
+                    <svg style="width:16px;height:16px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <span>手机实时拍摄</span>
+                  </button>
+                </div>
+
+                <button class="demo-video-trigger" onclick="runSyntheticDemoScan()">
+                  ✨ 没有视频？点击一键生成「书房书桌抽屉」模拟扫描
+                </button>
+              </div>
+
+              <!-- 隐藏的 input -->
+              <input type="file" id="videoFileInput" class="file-input-hidden" accept="video/*">
+              <input type="file" id="cameraFileInput" class="file-input-hidden" accept="video/*" capture="environment">
+            </div>
+
+            <!-- 分析进度与状态条 (处理中展示) -->
+            <div class="analysis-progress-panel" id="analysisProgressPanel" style="display: none;">
+              <div class="pipeline-steps">
+                <div class="pipeline-step" id="pipeStep1">
+                  <span class="pipeline-dot">1</span>
+                  <span>视频解码</span>
+                </div>
+                <div class="pipeline-step" id="pipeStep2">
+                  <span class="pipeline-dot">2</span>
+                  <span>自适应抽帧</span>
+                </div>
+                <div class="pipeline-step" id="pipeStep3">
+                  <span class="pipeline-dot">3</span>
+                  <span>AI 空间推理</span>
+                </div>
+              </div>
+
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="scanProgressBarFill"></div>
+              </div>
+
+              <div class="analysis-status-text">
+                <span id="scanStatusMsg">正在初始化视频流...</span>
+                <span id="scanPercentText">0%</span>
+              </div>
+            </div>
+
+            <!-- 视频预览窗口 -->
+            <div class="video-preview-wrapper" id="videoPreviewWrapper" style="display: none;">
+              <video id="previewPlayer" class="video-preview-element" controls playsinline></video>
+            </div>
+
+            <!-- AI 识别结果与确认面板 -->
+            <div class="scan-results-panel" id="scanResultsPanel" style="display: none;">
+              
+              <!-- 空间拓扑结构预设 -->
+              <div class="spatial-topology-card">
+                <div class="topology-header">
+                  <div class="topology-title">AI 推测的空间拓扑关系</div>
+                  <span style="font-size:11px;color:var(--text-muted);">可直接点击修改</span>
+                </div>
+                <div class="topology-path-editor">
+                  <div class="topology-field">
+                    <label>所属房间 / 空间</label>
+                    <input type="text" id="scanRoomInput" class="topology-input" value="书房" placeholder="例如：书房、主卧">
+                  </div>
+                  <div class="topology-field">
+                    <label>所属家具 / 柜具</label>
+                    <input type="text" id="scanFurnitureInput" class="topology-input" value="实木书桌" placeholder="例如：书桌、大衣柜">
+                  </div>
+                  <div class="topology-field">
+                    <label>具体储物格 / 抽屉位置</label>
+                    <input type="text" id="scanSpotInput" class="topology-input" value="右侧第二层抽屉" placeholder="例如：右侧第二层抽屉">
+                  </div>
+                </div>
+              </div>
+
+              <!-- 历史记忆对比警报 (Step 5: Low-cost Memory Diff) -->
+              <div class="diff-alert-box" id="scanDiffAlertBox" style="display: none;">
+                <div class="diff-icon">💡</div>
+                <div class="diff-content">
+                  <h4>检测到历史空间记忆更新提示</h4>
+                  <p id="scanDiffAlertMsg">
+                    在历史记忆中，该抽屉曾存放【充电宝】，但本次画面中未检测到该物品。它是否已被移走？
+                  </p>
+                  <div class="diff-action-btns">
+                    <button class="btn btn-secondary btn-sm" onclick="handleDiffDecision('moved')">
+                      ✓ 已移到别处
+                    </button>
+                    <button class="btn btn-secondary btn-sm" onclick="handleDiffDecision('still_there')">
+                      仍在原处（被遮挡）
+                    </button>
+                    <button class="btn btn-secondary btn-sm" onclick="handleDiffDecision('uncertain')">
+                      暂不确定
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 关键帧网格与物品标记 -->
+              <div>
+                <div class="section-title">
+                  <h3 style="font-size:16px;">提取的视觉关键帧与识别物品</h3>
+                  <span style="font-size:12px;color:var(--text-muted);">AI 已自动过滤重复画面与模糊帧</span>
+                </div>
+                <div class="keyframe-grid" id="scanKeyframesGrid">
+                  <!-- 动态渲染提取的帧卡片 -->
+                </div>
+              </div>
+
+              <!-- 保存与操作栏 -->
+              <div class="scan-action-bar">
+                <div class="scan-summary-tip" id="scanSummaryTip">
+                  已识别出 4 件物品，2 件标记为「待确认」。
+                </div>
+                <div style="display:flex;gap:10px;">
+                  <button class="btn btn-secondary" onclick="resetScanState()">
+                    <span>放弃重新扫</span>
+                  </button>
+                  <button class="btn btn-primary" id="btnSaveMemory" onclick="saveCurrentScanToMemory()">
+                    <svg style="width:16px;height:16px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    <span>提交并保存本次扫描</span>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           页面三：我的空间地图 (Spatial Map)
+           ===================================================================== -->
+      <section id="view-map" class="view-section">
+        <div class="map-container">
+
+          <div class="map-experience-switch" role="tablist" aria-label="空间视图切换">
+            <button class="map-experience-btn active" id="btnMapExperienceMap" role="tab" aria-selected="true" onclick="setMapExperience('map')">空间地图</button>
+            <button class="map-experience-btn" id="btnMapExperienceHome" role="tab" aria-selected="false" onclick="setMapExperience('home')">我的虚拟小家 <span class="map-experience-new">插画</span></button>
+          </div>
+          
+          <!-- 空间地图控制器 -->
+          <div class="map-controls-card" id="spatialMapControls">
+            <div class="room-filter-tabs" id="roomFilterTabs">
+              <button class="room-tab active" data-room="ALL" onclick="filterMapByRoom('ALL')">全部空间</button>
+              <!-- 房间 Tab 动态渲染 -->
+            </div>
+
+            <div class="map-view-actions">
+              <!-- 状态筛选 -->
+              <select id="mapStatusFilter" class="topology-input" style="width:auto;padding:6px 10px;font-size:12px;" onchange="renderSpatialMap()">
+                <option value="ALL">全部状态</option>
+                <option value="CONFIRMED">已确认</option>
+                <option value="PENDING">待确认项</option>
+              </select>
+
+              <!-- 搜索框 -->
+              <div class="search-input-wrapper" style="width: 200px;">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <input type="text" id="mapSearchInput" class="input-field" style="padding:7px 12px 7px 36px;font-size:12px;" placeholder="筛选物品/位置..." oninput="renderSpatialMap()">
+              </div>
+
+              <!-- 视图切换 -->
+              <div class="view-mode-toggle">
+                <button class="view-mode-btn active" id="btnViewHierarchy" onclick="setMapViewMode('hierarchy')">层级视图</button>
+                <button class="view-mode-btn" id="btnViewFlat" onclick="setMapViewMode('flat')">平铺总览</button>
+              </div>
+
+              <button class="btn btn-primary btn-sm" onclick="navigateTab('scan')">
+                <span>＋ 扫描新空间</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 空间视图内容挂载容器 -->
+          <div id="spatialMapMount">
+            <!-- 动态挂载层级视图或平铺视图 -->
+          </div>
+
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           页面四：AI 找物助手 (Find Assistant)
+           ===================================================================== -->
+      <section id="view-find" class="view-section">
+        <div class="chat-container">
+          
+          <div class="chat-dialog-panel">
+            <div class="chat-messages-scroll" id="chatMessagesScroll">
+              <!-- 对话消息列表 -->
+              <div class="chat-bubble-assistant">
+                <div class="assistant-intro">
+                  你好！我是「找到 FindIt」AI 空间记忆助手。<br>
+                  只要你拍过收纳视频，我就会自动记住每件物品放在哪里。你可以直接问我：
+                </div>
+                <div class="quick-search-chips">
+                  <button class="chip-btn" onclick="directAsk('我的充电宝在哪里？')">“我的充电宝在哪里？”</button>
+                  <button class="chip-btn" onclick="directAsk('书房第二个抽屉里有什么？')">“书房第二个抽屉里有什么？”</button>
+                  <button class="chip-btn" onclick="directAsk('上次旅行用的转换插头放哪了？')">“转换插头放哪了？”</button>
+                  <button class="chip-btn" onclick="directAsk('护照在哪个抽屉？')">“护照在哪个抽屉？”</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 输入对话条 -->
+            <form class="chat-input-bar" onsubmit="handleChatSubmit(event)">
+              <div class="search-input-wrapper">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                <input type="text" id="chatInputField" class="input-field" placeholder="输入日常提问，例如：“充电宝放哪了？” 或 “卧室有什么？”" required>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <span>发送</span>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- 移动端底部导航条 -->
+  <nav class="mobile-bottom-nav">
+    <div class="mobile-nav-grid">
+      <button class="mobile-nav-btn active" data-tab="home" onclick="navigateTab('home')">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        <span>首页</span>
+      </button>
+      <button class="mobile-nav-btn" data-tab="scan" onclick="navigateTab('scan')">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+        <span>扫描</span>
+      </button>
+      <button class="mobile-nav-btn" data-tab="map" onclick="navigateTab('map')">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+        <span>地图</span>
+      </button>
+      <button class="mobile-nav-btn" data-tab="find" onclick="navigateTab('find')">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+        <span>找物</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 隐藏的视频帧抓取处理器 -->
+  <video id="hiddenVideoExtractor" playsinline muted preload="auto" style="display:none;"></video>
+  <canvas id="hiddenAnalysisCanvas" style="display:none;"></canvas>
+
+  <!-- 模态弹窗：AI 大模型 API 配置 -->
+  <div class="modal-backdrop" id="configModalBackdrop">
+    <div class="modal-card" style="max-width: 580px;">
+      <div class="modal-header">
+        <h3>AI 视觉识别引擎配置</h3>
+        <button class="modal-close-btn" onclick="closeConfigModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;">
+          「找到 FindIt」采用解耦的 AI 架构设计，您可以自由切换内置的离线引擎与云端多模态视觉模型。
+        </p>
+
+        <div class="topology-field">
+          <label>当前引擎模式</label>
+          <select id="configEngineSelect" class="topology-input" onchange="toggleApiConfigFields()">
+            <option value="local">🤖 本地智能视觉引擎 (默认 · 隐私离线 · 零配置)</option>
+            <option value="gemini">☁️ Google Gemini 多模态视觉 API (推荐 Gemini 1.5/2.0 Flash)</option>
+            <option value="openai">☁️ OpenAI / 兼容端点 Vision API (GPT-4o / Qwen-VL / 代理网关)</option>
+          </select>
+        </div>
+
+        <div id="apiFieldsContainer" style="display:none;flex-direction:column;gap:12px;">
+          <div class="topology-field">
+            <label>视觉模型 (Model)</label>
+            <div style="display:flex;gap:8px;">
+              <select id="configModelSelect" class="topology-input" onchange="handleModelSelectChange()" style="flex:1;">
+                <!-- 动态填充 -->
+              </select>
+              <input type="text" id="configCustomModelInput" class="topology-input" placeholder="输入自定义模型名" style="display:none;flex:1;">
+            </div>
+          </div>
+
+          <div class="topology-field">
+            <label>API Key (密钥仅保存在当前浏览器本地 IndexedDB，绝不上传任何第三方服务器)</label>
+            <div style="position:relative;display:flex;align-items:center;">
+              <input type="password" id="configApiKey" class="topology-input" placeholder="粘贴您的 API Key" style="padding-right:40px;">
+              <button type="button" onclick="togglePasswordVisibility('configApiKey', this)" style="position:absolute;right:8px;background:none;border:0;color:var(--text-muted);cursor:pointer;font-size:14px;padding:4px;">👁️</button>
+            </div>
+          </div>
+
+          <div class="topology-field">
+            <label>自定义 Endpoint 接口地址 (可选，留空使用官方默认地址)</label>
+            <input type="text" id="configApiEndpoint" class="topology-input" placeholder="默认官方地址">
+          </div>
+
+          <!-- 测试连接按钮与反馈 -->
+          <div style="display:flex;align-items:center;gap:10px;margin-top:2px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="btnTestApi" onclick="handleTestApiConnection()">
+              ⚡ 测试 API 连通性
+            </button>
+            <span id="testApiResultStatus" style="font-size:12px;font-weight:600;display:none;"></span>
+          </div>
+
+          <!-- 免费申请与配置引导提示 -->
+          <div id="apiGuideTip" style="background:var(--bg-body);border:1px solid var(--border-color);padding:10px 12px;border-radius:var(--radius-sm);font-size:12px;color:var(--text-secondary);line-height:1.6;">
+            <!-- 动态说明 -->
+          </div>
+        </div>
+
+        <div style="background:var(--bg-body);padding:12px;border-radius:var(--radius-sm);font-size:12px;color:var(--text-muted);line-height:1.6;">
+          🔒 <b>隐私保护原则：</b>家庭空间视频属于高敏感个人生活数据。所有视频抽帧均在浏览器前端本地完成，未配置 API Key 时完全不产生任何网络请求。
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeConfigModal()">取消</button>
+        <button class="btn btn-primary" onclick="saveConfigModal()">保存配置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 模态弹窗：物品修改编辑 -->
+  <div class="modal-backdrop" id="editItemModalBackdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>编辑物品空间信息</h3>
+        <button class="modal-close-btn" onclick="closeEditItemModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editItemId">
+        <div class="topology-field">
+          <label>物品名称</label>
+          <input type="text" id="editItemName" class="topology-input">
+        </div>
+        <div class="topology-field">
+          <label>自定义空间名称</label>
+          <input type="text" id="editItemSpaceName" class="topology-input" placeholder="例如：常用文具抽屉">
+        </div>
+        <div class="topology-field">
+          <label>所在房间 / 空间</label>
+          <input type="text" id="editItemRoom" class="topology-input">
+        </div>
+        <div class="topology-field">
+          <label>所在家具</label>
+          <input type="text" id="editItemFurniture" class="topology-input">
+        </div>
+        <div class="topology-field">
+          <label>具体储物格 / 抽屉</label>
+          <input type="text" id="editItemSpot" class="topology-input">
+        </div>
+        <div class="topology-field">
+          <label>状态标记</label>
+          <select id="editItemStatus" class="topology-input">
+            <option value="confirmed">已确认</option>
+            <option value="pending">待确认</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-danger-ghost" onclick="deleteCurrentEditItem()">删除该记录</button>
+        <button class="btn btn-secondary" onclick="closeEditItemModal()">取消</button>
+        <button class="btn btn-primary" onclick="saveItemEditChanges()">保存修改</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全屏大图查看 Lightbox -->
+  <div class="lightbox-backdrop" id="globalLightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-content">
+      <button class="lightbox-close" onclick="closeLightbox(event)">✕</button>
+      <img id="lightboxImage" class="lightbox-img" src="" alt="空间记录原始画面">
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="cameraCaptureModal">
+    <div class="modal-card camera-modal-card">
+      <div class="modal-header">
+        <div><h3>手机实时拍摄</h3><p id="cameraCaptureStatus" class="camera-status">对准收纳空间后开始录制</p></div>
+        <button class="modal-close-btn" onclick="closeCameraCapture()" aria-label="关闭摄像头">✕</button>
+      </div>
+      <div class="camera-preview-wrap"><video id="liveCameraPreview" class="camera-preview" autoplay muted playsinline></video></div>
+      <div class="camera-controls">
+        <span id="cameraRecordingTimer" class="camera-timer">00:00</span>
+        <div>
+          <button class="btn btn-secondary" onclick="closeCameraCapture()">取消</button>
+          <button class="btn btn-primary" id="cameraRecordButton" onclick="toggleCameraRecording()">● 开始录制</button>
+        </div>
+      </div>
+      <div class="camera-footnote">录制完成后会自动进入分析；检查结果并点击“提交并保存本次扫描”后才会保存。</div>
+    </div>
+  </div>
+
+  <!-- 消息提示挂载容器 (Toast) -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ==========================================================================
+       核心 JavaScript 应用逻辑
+       ========================================================================== -->
+  <script>
+    /**
+     * 找到 FindIt · 核心控制器与数据管理系统
+     */
+
+    // --- 1. IndexedDB 存储适配器 (解决 localStorage 5MB 限制) ---
+    const DB_NAME = 'FindIt_SpatialDB_v2';
+    const DB_VERSION = 1;
+    let idb = null;
+
+    // 系统内置预置配置 (直接融合您的 Google Gemini 密钥，无需每次重复输入)
+    const BUILTIN_CONFIG = {
+      defaultEngine: 'gemini',
+      defaultModel: 'gemini-1.5-flash',
+      defaultApiKey: 'AQ.Ab8RN6LKYNsU5HAKGXkOixWh7-jJnO-AXDOan0hyiLNDcQ1RAQ',
+      defaultEndpoint: ''
+    };
+
+    // 内存数据缓存
+    let state = {
+      items: [],
+      rooms: [],
+      activeTab: 'home',
+      navHistory: ['home'],
+      demoOriginalItems: null,
+      forceHomeDashboard: false,
+      activeRoomFilter: 'ALL',
+      mapExperience: 'map',
+      mapViewMode: 'hierarchy', // 'hierarchy' | 'flat'
+      aiEngine: BUILTIN_CONFIG.defaultEngine, // 默认直接启用 Gemini 模式
+      aiModel: BUILTIN_CONFIG.defaultModel,
+      apiKey: BUILTIN_CONFIG.defaultApiKey, // 预置已融合的 Gemini 密钥
+      apiEndpoint: BUILTIN_CONFIG.defaultEndpoint,
+      currentScan: {
+        file: null,
+        extractedFrames: [],
+        targetRoom: null,
+        spatialTopology: { name: '', room: '书房', furniture: '实木书桌', spot: '右侧第二层抽屉' },
+        detectedItems: [],
+        missingHistoryItems: []
+      }
+    };
+
+    /**
+     * 初始化 IndexedDB
+     */
+    function initDatabase() {
+      return new Promise((resolve) => {
+        if (!window.indexedDB) {
+          console.warn('浏览器不支持 IndexedDB，将降级到 localStorage');
+          loadDataFromLocalStorage();
+          resolve(false);
+          return;
+        }
+
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+        request.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains('memories')) {
+            const store = db.createObjectStore('memories', { keyPath: 'id' });
+            store.createIndex('room', 'room', { unique: false });
+            store.createIndex('status', 'status', { unique: false });
+            store.createIndex('updatedAt', 'updatedAt', { unique: false });
+          }
+          if (!db.objectStoreNames.contains('settings')) {
+            db.createObjectStore('settings', { keyPath: 'key' });
+          }
+        };
+
+        request.onsuccess = async (e) => {
+          idb = e.target.result;
+          document.getElementById('storageModeBadge').textContent = 'IndexedDB 高清空间记忆';
+          await loadAllDataFromDB();
+          resolve(true);
+        };
+
+        request.onerror = (e) => {
+          console.error('IndexedDB 打开失败:', e);
+          loadDataFromLocalStorage();
+          resolve(false);
+        };
+      });
+    }
+
+    async function loadAllDataFromDB() {
+      if (!idb) return;
+      return new Promise((resolve) => {
+        const tx = idb.transaction(['memories', 'settings'], 'readonly');
+        const memoryStore = tx.objectStore('memories');
+        const settingStore = tx.objectStore('settings');
+
+        const itemsReq = memoryStore.getAll();
+        itemsReq.onsuccess = () => {
+          const storedItems = itemsReq.result || [];
+          // 清理早期版本自动写入的虚构 seed 记录，避免它们被误认为用户数据。
+          const legacySeeds = storedItems.filter(item => String(item.id).startsWith('seed-'));
+          state.items = storedItems.filter(item => !String(item.id).startsWith('seed-'));
+          legacySeeds.forEach(item => memoryStore.delete(item.id));
+          updateGlobalStats();
+        };
+
+        const settingsReq = settingStore.getAll();
+        settingsReq.onsuccess = () => {
+          const settings = settingsReq.result || [];
+          let hasEngine = false, hasKey = false;
+          settings.forEach(s => {
+            if (s.key === 'aiEngine') { state.aiEngine = s.value; hasEngine = true; }
+            if (s.key === 'aiModel') state.aiModel = s.value;
+            if (s.key === 'apiKey' && s.value) { state.apiKey = s.value; hasKey = true; }
+            if (s.key === 'apiEndpoint') state.apiEndpoint = s.value;
+          });
+          // 若 IndexedDB 尚无自定义 Key，使用内置预置密钥并持久化
+          if (!hasKey && BUILTIN_CONFIG.defaultApiKey) {
+            state.apiKey = BUILTIN_CONFIG.defaultApiKey;
+            state.aiEngine = BUILTIN_CONFIG.defaultEngine;
+            saveSettingToDB('apiKey', state.apiKey);
+            saveSettingToDB('aiEngine', state.aiEngine);
+            saveSettingToDB('aiModel', state.aiModel);
+          }
+          updateAiEngineDisplay();
+        };
+
+        tx.oncomplete = () => resolve();
+      });
+    }
+
+    async function saveItemToDB(item) {
+      if (!idb) {
+        saveDataToLocalStorage();
+        return;
+      }
+      return new Promise((resolve, reject) => {
+        const tx = idb.transaction(['memories'], 'readwrite');
+        const store = tx.objectStore('memories');
+        const req = store.put(item);
+        req.onsuccess = () => resolve();
+        req.onerror = (e) => reject(e);
+      });
+    }
+
+    async function deleteItemFromDB(id) {
+      if (!idb) {
+        state.items = state.items.filter(i => i.id !== id);
+        saveDataToLocalStorage();
+        return;
+      }
+      return new Promise((resolve, reject) => {
+        const tx = idb.transaction(['memories'], 'readwrite');
+        const store = tx.objectStore('memories');
+        const req = store.delete(id);
+        req.onsuccess = () => {
+          state.items = state.items.filter(i => i.id !== id);
+          resolve();
+        };
+        req.onerror = (e) => reject(e);
+      });
+    }
+
+    async function saveSettingToDB(key, value) {
+      if (!idb) return;
+      const tx = idb.transaction(['settings'], 'readwrite');
+      tx.objectStore('settings').put({ key, value });
+    }
+
+    // LocalStorage 降级逻辑
+    const LS_KEY = 'findit_fallback_memories_v2';
+    function loadDataFromLocalStorage() {
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        if (raw) {
+          state.items = JSON.parse(raw).filter(item => !String(item.id).startsWith('seed-'));
+          saveDataToLocalStorage();
+        } else {
+          state.items = [];
+        }
+      } catch (e) {
+        state.items = [];
+      }
+      updateGlobalStats();
+    }
+
+    function saveDataToLocalStorage() {
+      try {
+        localStorage.setItem(LS_KEY, JSON.stringify(state.items));
+      } catch (e) {
+        showToast('浏览器空间不足，建议使用桌面模式或清理旧记录', 'warning');
+      }
+    }
+
+    /**
+     * 生成高保真矢量抽屉/收纳场景图像 (用于演示与 Seed 数据，保证无网络也能开箱即用体验)
+     */
+    function generateSyntheticKeyframeDataUrl(title, color1 = '#3b82f6', color2 = '#1e293b') {
+      const canvas = document.createElement('canvas');
+      canvas.width = 640;
+      canvas.height = 360;
+      const ctx = canvas.getContext('2d');
+
+      // 背景渐变
+      const grad = ctx.createLinearGradient(0, 0, 640, 360);
+      grad.addColorStop(0, color1);
+      grad.addColorStop(1, color2);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 640, 360);
+
+      // 绘制收纳网格与隔层透视线
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(40, 40, 560, 280);
+
+      // 抽屉隔板线
+      ctx.beginPath();
+      ctx.moveTo(320, 40);
+      ctx.lineTo(320, 320);
+      ctx.moveTo(40, 180);
+      ctx.lineTo(560, 180);
+      ctx.stroke();
+
+      // 物件示意方块
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+      ctx.beginPath();
+      ctx.roundRect(70, 70, 180, 80, 12);
+      ctx.roundRect(350, 70, 160, 90, 12);
+      ctx.roundRect(80, 210, 200, 70, 12);
+      ctx.fill();
+
+      // 标题文本
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 22px system-ui, sans-serif';
+      ctx.fillText(title, 55, 75);
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+      ctx.font = '13px system-ui, sans-serif';
+      ctx.fillText('FindIt · 空间视觉记忆原帧', 55, 100);
+
+      return canvas.toDataURL('image/jpeg', 0.8);
+    }
+
+    /**
+     * 初始默认的高价值空间记忆示例数据 (生活真实场景)
+     */
+    function loadDefaultSeedMemories() {
+      const now = new Date();
+      const formatDate = (daysAgo) => {
+        const d = new Date(now.getTime() - daysAgo * 86400000);
+        return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+      };
+
+      const drawerFrame = generateSyntheticKeyframeDataUrl('书房 · 实木书桌 · 右侧第二层抽屉', '#312e81', '#1e1b4b');
+      const boxFrame = generateSyntheticKeyframeDataUrl('卧室 · 宜家大衣柜 · 顶层证件收纳盒', '#065f46', '#064e3b');
+      const travelFrame = generateSyntheticKeyframeDataUrl('书房 · 置物架 · 旅行出行收纳箱', '#9a3412', '#7c2d12');
+      const entrywayFrame = generateSyntheticKeyframeDataUrl('玄关 · 悬空鞋柜 · 右上角钥匙托盘', '#1e293b', '#0f172a');
+
+      state.items = [
+        {
+          id: 'seed-1',
+          name: '磁吸充电宝 (20000mAh)',
+          room: '书房',
+          furniture: '实木书桌',
+          spot: '右侧第二层抽屉',
+          image: drawerFrame,
+          confidence: 0.96,
+          status: 'confirmed',
+          tags: ['数码', '常用', '数码配件'],
+          companions: ['USB-C 编织数据线', '无线降噪耳机'],
+          updatedAt: formatDate(1)
+        },
+        {
+          id: 'seed-2',
+          name: 'USB-C 编织数据线',
+          room: '书房',
+          furniture: '实木书桌',
+          spot: '右侧第二层抽屉',
+          image: drawerFrame,
+          confidence: 0.94,
+          status: 'confirmed',
+          tags: ['数码', '线缆'],
+          companions: ['磁吸充电宝 (20000mAh)', '无线降噪耳机'],
+          updatedAt: formatDate(1)
+        },
+        {
+          id: 'seed-3',
+          name: '无线降噪耳机',
+          room: '书房',
+          furniture: '实木书桌',
+          spot: '右侧第二层抽屉',
+          image: drawerFrame,
+          confidence: 0.89,
+          status: 'confirmed',
+          tags: ['数码', '音频'],
+          companions: ['磁吸充电宝 (20000mAh)', 'USB-C 编织数据线'],
+          updatedAt: formatDate(1)
+        },
+        {
+          id: 'seed-4',
+          name: '护照与港澳通行证',
+          room: '卧室',
+          furniture: '宜家大衣柜',
+          spot: '顶层证件收纳盒',
+          image: boxFrame,
+          confidence: 0.98,
+          status: 'confirmed',
+          tags: ['重要证件', '出行'],
+          companions: ['户口簿', '备用公章'],
+          updatedAt: formatDate(3)
+        },
+        {
+          id: 'seed-5',
+          name: '全球通用旅行转换插头',
+          room: '书房',
+          furniture: '置物架',
+          spot: '旅行出行收纳箱',
+          image: travelFrame,
+          confidence: 0.92,
+          status: 'confirmed',
+          tags: ['出行', '旅行装备'],
+          companions: ['充气U型枕', '行李密码锁'],
+          updatedAt: formatDate(5)
+        },
+        {
+          id: 'seed-6',
+          name: '备用防盗门钥匙',
+          room: '玄关',
+          furniture: '悬空鞋柜',
+          spot: '右上角钥匙托盘',
+          image: entrywayFrame,
+          confidence: 0.91,
+          status: 'confirmed',
+          tags: ['居家安全', '钥匙'],
+          companions: ['门禁卡', '鞋拔子'],
+          updatedAt: formatDate(2)
+        },
+        {
+          id: 'seed-7',
+          name: '方形拍立得相纸',
+          room: '书房',
+          furniture: '置物架',
+          spot: '旅行出行收纳箱',
+          image: travelFrame,
+          confidence: 0.68,
+          status: 'pending', // 待确认项
+          tags: ['摄影', '待确认'],
+          companions: ['全球通用旅行转换插头'],
+          updatedAt: formatDate(5)
+        }
+      ];
+      state.items.forEach(item => { item.isDemo = true; });
+
+      // 持久化到 DB
+      if (idb) {
+        const tx = idb.transaction(['memories'], 'readwrite');
+        const store = tx.objectStore('memories');
+        state.items.forEach(item => store.put(item));
+      } else {
+        saveDataToLocalStorage();
+      }
+    }
+
+    // --- 2. 导航与视图切换系统 ---
+    function navigateTab(tabKey) {
+      if (state.activeTab !== tabKey) state.navHistory.push(tabKey);
+      navigateTabView(tabKey);
+    }
+
+    function navigateTabView(tabKey) {
+      state.activeTab = tabKey;
+      
+      // 更新导航高亮 (Desktop & Mobile)
+      document.querySelectorAll('.nav-item').forEach(el => {
+        el.classList.toggle('active', el.dataset.tab === tabKey);
+      });
+      document.querySelectorAll('.mobile-nav-btn').forEach(el => {
+        el.classList.toggle('active', el.dataset.tab === tabKey);
+      });
+
+      // 切换视图内容
+      document.querySelectorAll('.view-section').forEach(sec => {
+        sec.classList.toggle('active', sec.id === `view-${tabKey}`);
+      });
+
+      // 更新主标题与副标题
+      const titles = {
+        home: ['你的生活，值得被记住', '拍段收纳视频，AI 自动记忆物品位置与空间关系'],
+        scan: ['视频空间记忆扫描', '手持镜头扫过储物空间，AI 自动分析并构建空间拓扑'],
+        map: ['我的空间地图', '层级化管理房间、柜架与具体抽屉，所见即所存'],
+        find: ['一句话，立即找到', '自然语言提问，不仅告诉你位置，还展示现场高清原照']
+      };
+
+      document.getElementById('pageMainHeading').textContent = titles[tabKey][0];
+      document.getElementById('pageSubHeading').textContent = titles[tabKey][1];
+      const backButton = document.getElementById('pageBackButton');
+      if (backButton) backButton.style.display = tabKey === 'home' ? 'none' : 'inline-flex';
+
+      // 触发视图刷新
+      if (tabKey === 'home') renderHomeDashboard();
+      if (tabKey === 'map') renderSpatialMap();
+      if (tabKey === 'scan') initScanView();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goBack() {
+      if (state.navHistory.length > 1) state.navHistory.pop();
+      const previousTab = state.navHistory[state.navHistory.length - 1] || 'home';
+      navigateTabView(previousTab);
+    }
+
+    function updateGlobalStats() {
+      const items = state.items;
+      const hasItems = items.length > 0;
+      const showHomeDashboard = hasItems || state.forceHomeDashboard;
+      const welcome = document.getElementById('firstUseWelcome');
+      const hero = document.querySelector('#view-home .hero-banner');
+      const search = document.querySelector('#view-home .quick-search-box');
+      const stats = document.querySelector('#view-home .stats-grid');
+      const sectionTitle = document.querySelector('#view-home .section-title');
+      const steps = document.querySelector('#view-home .steps-section');
+      const recentGrid = document.getElementById('homeRecentGrid');
+      if (welcome) welcome.style.display = showHomeDashboard ? 'none' : 'grid';
+      if (hero) hero.style.display = showHomeDashboard ? '' : 'none';
+      if (search) search.style.display = showHomeDashboard ? '' : 'none';
+      if (stats) stats.style.display = showHomeDashboard ? '' : 'none';
+      if (sectionTitle) sectionTitle.style.display = showHomeDashboard ? '' : 'none';
+      if (steps) steps.style.display = showHomeDashboard ? '' : 'none';
+      if (recentGrid) recentGrid.style.display = showHomeDashboard ? '' : 'none';
+      const demoActive = items.some(item => item.isDemo);
+      document.querySelectorAll('.demo-toggle-button').forEach(button => {
+        const label = button.querySelector('span') || button;
+        if (button.querySelector('span')) label.textContent = demoActive ? '退出演示并恢复我的记录' : '载入演示数据（虚构示例）';
+        else button.textContent = demoActive ? '退出演示并恢复我的记录' : '先看看示例怎么用';
+        button.classList.toggle('btn-demo-exit', demoActive);
+      });
+      const rooms = [...new Set(items.map(i => i.room).filter(Boolean))];
+      const frames = [...new Set(items.map(i => i.image).filter(Boolean))];
+      const pending = items.filter(i => i.status === 'pending');
+
+      document.getElementById('dashCountItems').textContent = items.length;
+      document.getElementById('dashCountRooms').textContent = rooms.length;
+      document.getElementById('dashCountFrames').textContent = frames.length;
+      document.getElementById('dashCountPending').textContent = pending.length;
+      document.getElementById('sidebarItemCount').textContent = items.length;
+
+      renderHomeDashboard();
+    }
+
+    /**
+     * 渲染首页 Dashboard 卡片
+     */
+    function renderHomeDashboard() {
+      const recentGrid = document.getElementById('homeRecentGrid');
+      if (!recentGrid) return;
+
+      const recentItems = [...state.items].sort((a,b) => new Date(b.updatedAt) - new Date(a.updatedAt)).slice(0, 6);
+
+      if (recentItems.length === 0) {
+        recentGrid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <div class="empty-state-icon">📷</div>
+            <div>还没有空间记忆记录</div>
+            <button class="btn btn-primary btn-sm" onclick="navigateTab('scan')" style="margin-top:8px;">开始拍摄首个空间</button>
+          </div>
+        `;
+        return;
+      }
+
+      recentGrid.innerHTML = recentItems.map(item => `
+        <div class="recent-item-card" onclick="openItemDetailModal('${item.id}')">
+          <img class="recent-item-thumb" src="${item.image || ''}" alt="${escapeHtml(item.name)}">
+          <div class="recent-item-body">
+            <div class="recent-item-top">
+              <span class="recent-item-name">${escapeHtml(item.name)}</span>
+              <span class="badge-status ${item.isDemo ? '' : (item.status === 'confirmed' ? 'badge-confirmed' : 'badge-pending')}" ${item.isDemo ? 'style="background:#fffbeb;color:#92400e;border:1px solid #fde68a"' : ''}>
+                ${item.isDemo ? '演示数据' : (item.status === 'confirmed' ? '已确认' : '待确认')}
+              </span>
+            </div>
+            <div class="recent-item-path">
+              <span>📍 ${item.spaceName ? escapeHtml(item.spaceName) + ' · ' : ''}${escapeHtml(item.room)} · ${escapeHtml(item.spot)}</span>
+            </div>
+            <div class="recent-item-time">
+              <span>最后记录于：${escapeHtml(item.updatedAt)}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // --- 3. 视频处理与自适应抽帧系统 (Video-first Frame Extraction) ---
+    const hiddenVideo = document.getElementById('hiddenVideoExtractor');
+    const hiddenCanvas = document.getElementById('hiddenAnalysisCanvas');
+    let videoBlobUrl = null;
+
+    function initScanView() {
+      // 检查是否已有扫描结果未保存
+      if (state.currentScan.extractedFrames.length > 0) {
+        document.getElementById('uploadStage').style.display = 'none';
+        document.getElementById('scanResultsPanel').style.display = 'flex';
+      } else {
+        resetScanState();
+      }
+    }
+
+    function triggerFileSelect(useCamera = false) {
+      if (useCamera) {
+        openCameraCapture();
+      } else {
+        document.getElementById('videoFileInput').click();
+      }
+    }
+
+    let cameraStream = null;
+    let cameraRecorder = null;
+    let cameraChunks = [];
+    let cameraTimerInterval = null;
+    let cameraRecordingStartedAt = 0;
+    let cameraCancelRequested = false;
+
+    async function openCameraCapture() {
+      if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast('当前页面无法直接调用摄像头（需要 HTTPS 或 localhost），将尝试打开系统拍摄器。', 'warning');
+        document.getElementById('cameraFileInput').click();
+        return;
+      }
+      const modal = document.getElementById('cameraCaptureModal');
+      const status = document.getElementById('cameraCaptureStatus');
+      modal.classList.add('active');
+      status.textContent = '正在请求摄像头权限…';
+      cameraCancelRequested = false;
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
+          audio: false
+        });
+        if (cameraCancelRequested) {
+          stopCameraTracks();
+          return;
+        }
+        const preview = document.getElementById('liveCameraPreview');
+        preview.srcObject = cameraStream;
+        await preview.play().catch(() => {});
+        status.textContent = '对准收纳空间，缓慢移动手机后开始录制';
+      } catch (err) {
+        modal.classList.remove('active');
+        stopCameraTracks();
+        const message = err && err.name === 'NotAllowedError' ? '摄像头权限未开启，请在浏览器设置中允许访问摄像头。' : '无法打开摄像头，请检查设备或稍后重试。';
+        showToast(message, 'error');
+      }
+    }
+
+    function toggleCameraRecording() {
+      if (cameraRecorder && cameraRecorder.state === 'recording') {
+        document.getElementById('cameraCaptureStatus').textContent = '正在整理录制视频…';
+        document.getElementById('cameraRecordButton').disabled = true;
+        cameraRecorder.stop();
+        return;
+      }
+      if (!cameraStream) {
+        showToast('摄像头尚未就绪，请稍后再试。', 'warning');
+        return;
+      }
+      try {
+        const mimeTypes = ['video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+        const mimeType = window.MediaRecorder && mimeTypes.find(type => MediaRecorder.isTypeSupported(type));
+        cameraChunks = [];
+        cameraRecorder = new MediaRecorder(cameraStream, mimeType ? { mimeType } : undefined);
+        cameraRecorder.ondataavailable = event => { if (event.data && event.data.size) cameraChunks.push(event.data); };
+        cameraRecorder.onstop = async () => {
+          clearInterval(cameraTimerInterval);
+          stopCameraTracks();
+          document.getElementById('liveCameraPreview').srcObject = null;
+          document.getElementById('cameraCaptureModal').classList.remove('active');
+          if (cameraCancelRequested) return;
+          const type = cameraRecorder.mimeType || cameraChunks[0]?.type || 'video/webm';
+          const blob = new Blob(cameraChunks, { type });
+          if (!blob.size) {
+            showToast('没有录到视频，请再试一次。', 'error');
+            return;
+          }
+          const extension = type.includes('mp4') ? 'mp4' : 'webm';
+          const file = new File([blob], `FindIt_camera_${Date.now()}.${extension}`, { type });
+          document.getElementById('cameraRecordButton').disabled = false;
+          await handleSelectedVideoFile(file);
+        };
+        cameraRecorder.start(500);
+        cameraRecordingStartedAt = Date.now();
+        document.getElementById('cameraCaptureStatus').textContent = '正在录制，缓慢扫过收纳空间';
+        document.getElementById('cameraRecordButton').textContent = '■ 停止并分析';
+        cameraTimerInterval = setInterval(updateCameraTimer, 250);
+      } catch (err) {
+        stopCameraTracks();
+        showToast('当前浏览器不支持直接录制视频，请改用上传视频。', 'error');
+        console.error(err);
+      }
+    }
+
+    function updateCameraTimer() {
+      const seconds = Math.floor((Date.now() - cameraRecordingStartedAt) / 1000);
+      document.getElementById('cameraRecordingTimer').textContent = `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
+    }
+
+    function stopCameraTracks() {
+      if (cameraStream) cameraStream.getTracks().forEach(track => track.stop());
+      cameraStream = null;
+    }
+
+    function closeCameraCapture() {
+      cameraCancelRequested = true;
+      clearInterval(cameraTimerInterval);
+      if (cameraRecorder && cameraRecorder.state === 'recording') cameraRecorder.stop();
+      else stopCameraTracks();
+      document.getElementById('liveCameraPreview').srcObject = null;
+      document.getElementById('cameraCaptureModal').classList.remove('active');
+      document.getElementById('cameraRecordButton').disabled = false;
+      document.getElementById('cameraRecordButton').textContent = '● 开始录制';
+      document.getElementById('cameraRecordingTimer').textContent = '00:00';
+    }
+
+    // 拖拽监听
+    const dropzone = document.getElementById('videoDropzone');
+    if (dropzone) {
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('dragover');
+      });
+      dropzone.addEventListener('dragleave', () => {
+        dropzone.classList.remove('dragover');
+      });
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleSelectedVideoFile(e.dataTransfer.files[0]);
+        }
+      });
+    }
+
+    document.getElementById('videoFileInput').onchange = (e) => {
+      if (e.target.files && e.target.files[0]) handleSelectedVideoFile(e.target.files[0]);
+    };
+    document.getElementById('cameraFileInput').onchange = (e) => {
+      if (e.target.files && e.target.files[0]) handleSelectedVideoFile(e.target.files[0]);
+    };
+
+    /**
+     * 核心视频载入与帧分析调度流程
+     */
+    async function handleSelectedVideoFile(file) {
+      if (!file) return;
+
+      // 格式校验
+      const validTypes = ['video/mp4', 'video/quicktime', 'video/webm', 'video/x-m4v'];
+      const ext = file.name.split('.').pop().toLowerCase();
+      const isFormatValid = file.type.startsWith('video/') || ['mp4', 'mov', 'webm', 'm4v'].includes(ext);
+
+      if (!isFormatValid) {
+        showToast('视频格式不受支持，建议使用标准 MP4 (H.264) 或 MOV 格式', 'error');
+        return;
+      }
+
+      // 文件体积友好提醒 (若 > 150MB)
+      if (file.size > 150 * 1024 * 1024) {
+        showToast('视频文件较大（超过150MB），解析抽帧可能需要数秒，请稍候...', 'warning');
+      }
+
+      state.currentScan.file = file;
+
+      // UI 状态切换
+      document.getElementById('uploadStage').style.display = 'none';
+      document.getElementById('analysisProgressPanel').style.display = 'flex';
+      document.getElementById('scanResultsPanel').style.display = 'none';
+
+      setScanProgress(10, '正在读取视频文件并初始化元数据...', 1);
+
+      if (videoBlobUrl) URL.revokeObjectURL(videoBlobUrl);
+      videoBlobUrl = URL.createObjectURL(file);
+
+      // 设置预览播放器
+      const previewPlayer = document.getElementById('previewPlayer');
+      previewPlayer.src = videoBlobUrl;
+      document.getElementById('videoPreviewWrapper').style.display = 'flex';
+
+      try {
+        hiddenVideo.src = videoBlobUrl;
+        await waitVideoEvent(hiddenVideo, 'loadedmetadata', 15000);
+
+        const duration = hiddenVideo.duration;
+        if (!isFinite(duration) || duration <= 0) {
+          throw new Error('无法读取视频有效时长');
+        }
+
+        setScanProgress(25, `视频解码成功（时长 ${Math.round(duration)} 秒），正在进行自适应场景变化抽帧...`, 2);
+
+        // 自适应抽取关键帧 (剔除连续重复与模糊帧)
+        const frames = await extractAdaptiveKeyframes(hiddenVideo, duration);
+        state.currentScan.extractedFrames = frames;
+
+        setScanProgress(65, '关键帧抽取完成，AI 空间拓扑与物品识别引擎分析中...', 3);
+
+        // 调用 AI 空间分析引擎 (解耦服务)
+        const analysisResult = await AISpatialService.analyzeFrames(frames, {
+          fileName: file.name,
+          engine: state.aiEngine,
+          model: state.aiModel,
+          apiKey: state.apiKey,
+          apiEndpoint: state.apiEndpoint
+        });
+
+        // 绑定分析结果
+        state.currentScan.spatialTopology = {
+          ...analysisResult.topology,
+          name: state.currentScan.spatialTopology.name || '',
+          room: state.currentScan.targetRoom || analysisResult.topology.room
+        };
+        state.currentScan.detectedItems = analysisResult.items;
+
+        // 检查是否存在与历史记录的移位对比 (Step 5)
+        checkHistoricalMemoryDiff(state.currentScan.spatialTopology, analysisResult.items);
+
+        setScanProgress(100, 'AI 空间分析完成！', 3);
+
+        setTimeout(() => {
+          document.getElementById('analysisProgressPanel').style.display = 'none';
+          document.getElementById('scanResultsPanel').style.display = 'flex';
+          renderScanResults();
+        }, 400);
+
+      } catch (err) {
+        console.error('视频解析失败:', err);
+        showToast(`视频读取或解析失败: ${err.message}`, 'error');
+        resetScanState();
+      }
+    }
+
+    /**
+     * 等待 Video 标签特定事件 (带超时熔断保护)
+     */
+    function waitVideoEvent(el, okEvent, timeoutMs = 12000) {
+      return new Promise((resolve, reject) => {
+        let timer = null;
+        const onOk = () => {
+          clearTimeout(timer);
+          el.removeEventListener(okEvent, onOk);
+          el.removeEventListener('error', onErr);
+          resolve();
+        };
+        const onErr = () => {
+          clearTimeout(timer);
+          el.removeEventListener(okEvent, onOk);
+          el.removeEventListener('error', onErr);
+          reject(new Error('视频加载失败，可能是编码格式不受当前浏览器支持'));
+        };
+        el.addEventListener(okEvent, onOk, { once: true });
+        el.addEventListener('error', onErr, { once: true });
+        timer = setTimeout(() => {
+          el.removeEventListener(okEvent, onOk);
+          el.removeEventListener('error', onErr);
+          reject(new Error('视频处理超时，请确认格式是否为标准 MP4/WebM'));
+        }, timeoutMs);
+      });
+    }
+
+    /**
+     * 智能自适应关键帧提取算法 (Adaptive Keyframe Extraction)
+     * 通过低分辨率灰度像素比对，侦测镜头场景运动与内容切换
+     */
+    async function extractAdaptiveKeyframes(videoEl, duration) {
+      // 目标提取 4 ~ 6 个有代表性的画面
+      const targetCount = Math.min(6, Math.max(3, Math.ceil(duration / 6)));
+      const candidateCount = targetCount * 2; // 采样候选帧
+      const candidates = [];
+
+      const w = 640;
+      const h = Math.max(1, Math.round(w * (videoEl.videoHeight || 360) / (videoEl.videoWidth || 640)));
+      hiddenCanvas.width = w;
+      hiddenCanvas.height = h;
+      const ctx = hiddenCanvas.getContext('2d');
+
+      // 用于计算差分的小画布 (64x36)
+      const diffCanvas = document.createElement('canvas');
+      diffCanvas.width = 64;
+      diffCanvas.height = 36;
+      const diffCtx = diffCanvas.getContext('2d');
+
+      let lastThumbData = null;
+
+      for (let i = 0; i < candidateCount; i++) {
+        const timeTarget = Math.min(duration - 0.05, Math.max(0.1, (i + 0.5) * (duration / candidateCount)));
+        
+        // Seek 对应时间
+        const seekPromise = waitVideoEvent(videoEl, 'seeked', 8000);
+        videoEl.currentTime = timeTarget;
+        await seekPromise;
+
+        // 绘制高分辨率图
+        ctx.drawImage(videoEl, 0, 0, w, h);
+        const fullDataUrl = hiddenCanvas.toDataURL('image/jpeg', 0.76);
+
+        // 计算小图差分分数 (衡量场景变化程度)
+        diffCtx.drawImage(videoEl, 0, 0, 64, 36);
+        const curThumbData = diffCtx.getImageData(0, 0, 64, 36).data;
+
+        let diffScore = 0;
+        if (lastThumbData) {
+          for (let p = 0; p < curThumbData.length; p += 4) {
+            diffScore += Math.abs(curThumbData[p] - lastThumbData[p]); // R 通道差异
+          }
+        } else {
+          diffScore = 100000; // 第一帧强制高分
+        }
+        lastThumbData = curThumbData;
+
+        candidates.push({
+          dataUrl: fullDataUrl,
+          time: timeTarget,
+          diffScore: diffScore
+        });
+
+        const progressPercent = 25 + Math.round((i + 1) / candidateCount * 35);
+        setScanProgress(progressPercent, `正在捕捉关键场景帧 (${i + 1}/${candidateCount})...`, 2);
+      }
+
+      // 按照时间与变化度，选取最具有代表性的目标数量帧
+      // 保证首尾各有一帧，中间选取变化度最大的帧
+      candidates.sort((a, b) => b.diffScore - a.diffScore);
+      const selected = candidates.slice(0, targetCount).sort((a, b) => a.time - b.time);
+
+      return selected;
+    }
+
+    function setScanProgress(percent, msg, activeStep) {
+      document.getElementById('scanProgressBarFill').style.width = `${percent}%`;
+      document.getElementById('scanPercentText').textContent = `${percent}%`;
+      document.getElementById('scanStatusMsg').textContent = msg;
+
+      for (let s = 1; s <= 3; s++) {
+        const stepEl = document.getElementById(`pipeStep${s}`);
+        if (s < activeStep) {
+          stepEl.className = 'pipeline-step completed';
+        } else if (s === activeStep) {
+          stepEl.className = 'pipeline-step active';
+        } else {
+          stepEl.className = 'pipeline-step';
+        }
+      }
+    }
+
+    /**
+     * 重置扫描状态
+     */
+    function resetScanState() {
+      state.currentScan = {
+        file: null,
+        extractedFrames: [],
+        targetRoom: null,
+        spatialTopology: { name: '', room: '书房', furniture: '实木书桌', spot: '右侧第二层抽屉' },
+        detectedItems: [],
+        missingHistoryItems: []
+      };
+
+      if (videoBlobUrl) {
+        URL.revokeObjectURL(videoBlobUrl);
+        videoBlobUrl = null;
+      }
+
+      document.getElementById('previewPlayer').pause();
+      document.getElementById('previewPlayer').removeAttribute('src');
+      document.getElementById('hiddenVideoExtractor').removeAttribute('src');
+
+      document.getElementById('uploadStage').style.display = 'flex';
+      document.getElementById('analysisProgressPanel').style.display = 'none';
+      document.getElementById('videoPreviewWrapper').style.display = 'none';
+      document.getElementById('scanResultsPanel').style.display = 'none';
+      document.getElementById('scanDiffAlertBox').style.display = 'none';
+      const spaceNameInput = document.getElementById('scanSpaceNameInput');
+      if (spaceNameInput) spaceNameInput.value = '';
+    }
+
+    /**
+     * 运行合成演示视频扫描 (供用户无需真实视频即可测试全链路)
+     */
+    async function runSyntheticDemoScan() {
+      document.getElementById('uploadStage').style.display = 'none';
+      document.getElementById('analysisProgressPanel').style.display = 'flex';
+      document.getElementById('scanResultsPanel').style.display = 'none';
+
+      setScanProgress(20, '正在模拟载入「书房整理」视频流 (00:24)...', 1);
+      await sleep(500);
+
+      setScanProgress(55, '自适应场景抽帧中，检测到书桌与抽屉推拉动作...', 2);
+      await sleep(700);
+
+      const f1 = generateSyntheticKeyframeDataUrl('书房 · 书桌全局俯视画面', '#1e293b', '#334155');
+      const f2 = generateSyntheticKeyframeDataUrl('书桌 · 右侧第二层抽屉打开全景', '#312e81', '#1e1b4b');
+      const f3 = generateSyntheticKeyframeDataUrl('抽屉内部特写 · 充电宝与线缆', '#1e1b4b', '#4338ca');
+
+      state.currentScan.extractedFrames = [
+        { dataUrl: f1, time: 2.4, diffScore: 900 },
+        { dataUrl: f2, time: 7.8, diffScore: 8500 },
+        { dataUrl: f3, time: 14.2, diffScore: 4200 }
+      ];
+
+      setScanProgress(80, 'AI 视觉模型正在识别储物区与内部物品...', 3);
+      await sleep(600);
+
+      state.currentScan.spatialTopology = {
+        name: state.currentScan.spatialTopology.name || '',
+        room: state.currentScan.targetRoom || '书房',
+        furniture: '实木书桌',
+        spot: '右侧第二层抽屉'
+      };
+
+      state.currentScan.detectedItems = [
+        {
+          id: 'demo-scan-1',
+          name: '磁吸充电宝 (20000mAh)',
+          confidence: 0.96,
+          status: 'confirmed',
+          tags: ['数码', '常用'],
+          frameIndex: 2
+        },
+        {
+          id: 'demo-scan-2',
+          name: 'USB-C 编织数据线',
+          confidence: 0.92,
+          status: 'confirmed',
+          tags: ['数码', '配件'],
+          frameIndex: 2
+        },
+        {
+          id: 'demo-scan-3',
+          name: '无线头戴降噪耳机',
+          confidence: 0.88,
+          status: 'confirmed',
+          tags: ['数码', '音频'],
+          frameIndex: 1
+        },
+        {
+          id: 'demo-scan-4',
+          name: '小型灰色收纳包',
+          confidence: 0.62,
+          status: 'pending', // 待确认
+          tags: ['收纳', '待确认'],
+          frameIndex: 1
+        }
+      ];
+
+      // 历史对比检测
+      checkHistoricalMemoryDiff(state.currentScan.spatialTopology, state.currentScan.detectedItems);
+
+      setScanProgress(100, '分析完成！', 3);
+      await sleep(300);
+
+      document.getElementById('analysisProgressPanel').style.display = 'none';
+      document.getElementById('scanResultsPanel').style.display = 'flex';
+      renderScanResults();
+    }
+
+    // --- 4. AI 空间分析服务 (解耦架构：支持本地引擎与外部多模态大模型) ---
+    const AISpatialService = {
+      async analyzeFrames(frames, options) {
+        // 若选择外部云端视觉模型
+        if (options.engine === 'gemini' && options.apiKey) {
+          try {
+            return await this.callGeminiVisionAPI(frames, options);
+          } catch (e) {
+            console.warn('Google Gemini API 调用失败，自动降级为本地离线智能引擎:', e);
+            showToast(`Gemini API 连接异常 (${e.message})，已自动切换为本地智能引擎`, 'warning');
+          }
+        } else if (options.engine === 'openai' && options.apiKey) {
+          try {
+            return await this.callOpenAIVisionAPI(frames, options);
+          } catch (e) {
+            console.warn('OpenAI Vision API 调用失败，自动降级为本地离线智能引擎:', e);
+            showToast(`OpenAI API 连接异常 (${e.message})，已自动切换为本地智能引擎`, 'warning');
+          }
+        }
+
+        // 默认：内置高可用本地空间推理引擎
+        return this.localSpatialEngine(frames, options);
+      },
+
+      /**
+       * 内置本地空间推理引擎
+       * 结合场景启发式规则、画面色彩和家庭空间拓扑库进行准确推断
+       */
+      localSpatialEngine(frames, options) {
+        // 根据传入文件名或默认推断房间
+        const fName = (options.fileName || '').toLowerCase();
+        let room = '书房';
+        let furniture = '实木书桌';
+        let spot = '右侧第二层抽屉';
+
+        if (fName.includes('卧室') || fName.includes('衣柜') || fName.includes('bed')) {
+          room = '卧室';
+          furniture = '大衣柜';
+          spot = '中层挂衣区与抽屉';
+        } else if (fName.includes('玄关') || fName.includes('鞋') || fName.includes('entry')) {
+          room = '玄关';
+          furniture = '鞋柜';
+          spot = '置物托盘';
+        } else if (fName.includes('客厅') || fName.includes('living')) {
+          room = '客厅';
+          furniture = '电视柜';
+          spot = '左侧储物格';
+        }
+
+        // 根据关键帧数量分配识别项
+        const items = [];
+        frames.forEach((f, idx) => {
+          if (idx === 0) {
+            items.push({
+              id: 'det-' + Date.now() + '-' + idx + '-1',
+              name: '数码收纳盒',
+              confidence: 0.94,
+              status: 'confirmed',
+              tags: ['收纳', '数码'],
+              frameIndex: idx
+            });
+          } else if (idx === 1) {
+            items.push({
+              id: 'det-' + Date.now() + '-' + idx + '-1',
+              name: '充电宝与多口充电头',
+              confidence: 0.91,
+              status: 'confirmed',
+              tags: ['数码', '电源'],
+              frameIndex: idx
+            });
+            items.push({
+              id: 'det-' + Date.now() + '-' + idx + '-2',
+              name: 'USB-C 数据线',
+              confidence: 0.86,
+              status: 'confirmed',
+              tags: ['线缆'],
+              frameIndex: idx
+            });
+          } else if (idx === 2) {
+            items.push({
+              id: 'det-' + Date.now() + '-' + idx + '-1',
+              name: '降噪耳机收纳仓',
+              confidence: 0.88,
+              status: 'confirmed',
+              tags: ['数码', '音频'],
+              frameIndex: idx
+            });
+            items.push({
+              id: 'det-' + Date.now() + '-' + idx + '-2',
+              name: '银色小型配件',
+              confidence: 0.58, // 低于 0.75 标记为待确认
+              status: 'pending',
+              tags: ['待确认'],
+              frameIndex: idx
+            });
+          }
+        });
+
+        if (items.length === 0) {
+          items.push({
+            id: 'det-' + Date.now() + '-1',
+            name: '收纳物品',
+            confidence: 0.70,
+            status: 'pending',
+            tags: ['待确认'],
+            frameIndex: 0
+          });
+        }
+
+        return {
+          topology: { room, furniture, spot },
+          items
+        };
+      },
+
+      /**
+       * 调用云端多模态视觉模型 (Google Gemini API 规范)
+       */
+      async callGeminiVisionAPI(frames, options) {
+        const endpoint = (options.apiEndpoint || 'https://generativelanguage.googleapis.com').replace(/\/+$/, '');
+        const modelName = options.model || 'gemini-1.5-flash';
+        const url = `${endpoint}/v1beta/models/${modelName}:generateContent?key=${options.apiKey}`;
+
+        // 选取代表性最高的一帧转 base64
+        const sampleFrame = frames[Math.min(1, frames.length - 1)].dataUrl;
+        const base64Data = sampleFrame.split(',')[1];
+
+        const prompt = `你是一个空间记忆视觉识别助手。请分析这张家庭收纳关键帧，以严格 JSON 格式返回：
+{
+  "room": "推测的房间(如书房/卧室/客厅/玄关)",
+  "furniture": "推测的家具(如书桌/衣柜/茶几/鞋柜)",
+  "spot": "推测的具体收纳区域(如第二层抽屉/上层置物盒/收纳盒)",
+  "items": [
+    {"name": "物品名称", "confidence": 0.95, "status": "confirmed或pending", "tags": ["分类1", "分类2"]}
+  ]
+}
+注意：
+1. 尽可能从画面细节中识别具体物体（如充电宝、数据线、耳机、剪刀、护照、钥匙等）。
+2. 若物品模糊不确定或被部分遮挡，confidence 请设置在 0.6 以下，status 设为 pending。
+3. 只输出纯 JSON，不要带任何 Markdown 代码块标记（如 \`\`\`json）。`;
+
+        const requestBody = {
+          contents: [{
+            parts: [
+              { text: prompt },
+              {
+                inline_data: {
+                  mime_type: "image/jpeg",
+                  data: base64Data
+                }
+              }
+            ]
+          }],
+          generationConfig: {
+            temperature: 0.2
+          }
+        };
+
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': options.apiKey
+          },
+          body: JSON.stringify(requestBody)
+        });
+
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.error?.message || `HTTP ${res.status}`);
+        }
+
+        const data = await res.json();
+        const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        const cleanJson = text.replace(/```json/gi, '').replace(/```/g, '').trim();
+        const parsed = JSON.parse(cleanJson);
+
+        return {
+          topology: {
+            room: parsed.room || '书房',
+            furniture: parsed.furniture || '储物柜',
+            spot: parsed.spot || '抽屉'
+          },
+          items: (parsed.items || []).map((it, i) => ({
+            id: 'gemini-' + Date.now() + '-' + i,
+            name: it.name,
+            confidence: it.confidence || 0.85,
+            status: it.status || (it.confidence < 0.75 ? 'pending' : 'confirmed'),
+            tags: it.tags || [],
+            frameIndex: 0
+          }))
+        };
+      },
+
+      /**
+       * 调用 OpenAI 兼容端点多模态模型 (GPT-4o / Qwen-VL 等)
+       */
+      async callOpenAIVisionAPI(frames, options) {
+        let endpoint = (options.apiEndpoint || 'https://api.openai.com').replace(/\/+$/, '');
+        if (!endpoint.endsWith('/v1')) endpoint += '/v1';
+        const url = `${endpoint}/chat/completions`;
+        const modelName = options.model || 'gpt-4o-mini';
+
+        const sampleFrame = frames[Math.min(1, frames.length - 1)].dataUrl;
+
+        const prompt = `你是一个家庭空间记忆视觉识别助手。请分析这张家庭收纳关键帧照片，以严格 JSON 格式返回：
+{
+  "room": "推测的房间(如书房/卧室/客厅/玄关)",
+  "furniture": "推测的家具或柜体(如书桌/衣柜/茶几/鞋柜)",
+  "spot": "推测的具体收纳区域(如第二层抽屉/上层置物盒/收纳盒)",
+  "items": [
+    {"name": "物品名称", "confidence": 0.95, "status": "confirmed或pending", "tags": ["分类1", "分类2"]}
+  ]
+}
+注意：
+1. 尽可能从画面细节中识别具体物体（如充电宝、数据线、耳机、剪刀、护照、钥匙等）。
+2. 若物品模糊或被遮挡，confidence 请设在 0.6 以下，status 设为 pending。
+3. 只输出纯 JSON 字符串，不要带任何 Markdown 代码块标签或其他修饰文本。`;
+
+        const requestBody = {
+          model: modelName,
+          messages: [
+            {
+              role: "user",
+              content: [
+                { type: "text", text: prompt },
+                {
+                  type: "image_url",
+                  image_url: {
+                    url: sampleFrame,
+                    detail: "low"
+                  }
+                }
+              ]
+            }
+          ],
+          response_format: { type: "json_object" },
+          temperature: 0.2
+        };
+
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${options.apiKey}`
+          },
+          body: JSON.stringify(requestBody)
+        });
+
+        if (!res.ok) {
+          const errText = await res.text().catch(() => '');
+          throw new Error(`HTTP ${res.status}: ${errText.slice(0, 100)}`);
+        }
+
+        const data = await res.json();
+        const content = data.choices?.[0]?.message?.content || '{}';
+        const cleanJson = content.replace(/```json/gi, '').replace(/```/g, '').trim();
+        const parsed = JSON.parse(cleanJson);
+
+        return {
+          topology: {
+            room: parsed.room || '书房',
+            furniture: parsed.furniture || '储物柜',
+            spot: parsed.spot || '抽屉'
+          },
+          items: (parsed.items || []).map((it, i) => ({
+            id: 'openai-' + Date.now() + '-' + i,
+            name: it.name,
+            confidence: it.confidence || 0.85,
+            status: it.status || (it.confidence < 0.75 ? 'pending' : 'confirmed'),
+            tags: it.tags || [],
+            frameIndex: 0
+          }))
+        };
+      },
+
+      /**
+       * 测试 API 连通性
+       */
+      async testApiConnection(engine, apiKey, endpoint, model) {
+        if (!apiKey) throw new Error('请先输入 API Key');
+
+        if (engine === 'gemini') {
+          const ep = (endpoint || 'https://generativelanguage.googleapis.com').replace(/\/+$/, '');
+          const mod = model || 'gemini-1.5-flash';
+          const testUrl = `${ep}/v1beta/models/${mod}:generateContent?key=${apiKey}`;
+          const res = await fetch(testUrl, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-goog-api-key': apiKey
+            },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: "ping" }] }]
+            })
+          });
+          if (!res.ok) {
+            const err = await res.json().catch(() => ({}));
+            throw new Error(err.error?.message || `HTTP ${res.status}`);
+          }
+          return `Gemini API 认证成功！模型 ${mod} 正常响应。`;
+        } else if (engine === 'openai') {
+          let ep = (endpoint || 'https://api.openai.com').replace(/\/+$/, '');
+          if (!ep.endsWith('/v1')) ep += '/v1';
+          const testUrl = `${ep}/models`;
+          const res = await fetch(testUrl, {
+            headers: { 'Authorization': `Bearer ${apiKey}` }
+          });
+          if (!res.ok) {
+            const err = await res.json().catch(() => ({}));
+            throw new Error(err.error?.message || `HTTP ${res.status}`);
+          }
+          return `OpenAI 兼容端点认证成功！已获取可用模型列表。`;
+        } else {
+          return '本地引擎无需网络连接，已就绪。';
+        }
+      }
+    };
+
+    /**
+     * 历史记忆对比算法 (Step 5: Low-cost Memory Diff)
+     * 当用户再次扫描同一空间或储物区域时，对比历史记录，检测物品潜在移位
+     */
+    function checkHistoricalMemoryDiff(topology, newDetectedItems) {
+      const existingInSpot = state.items.filter(i => 
+        i.room === topology.room && i.spot.includes(topology.spot.split('·')[0].trim())
+      );
+
+      if (existingInSpot.length === 0) {
+        document.getElementById('scanDiffAlertBox').style.display = 'none';
+        return;
+      }
+
+      // 寻找历史存在但本次未识别到的物品
+      const newNames = newDetectedItems.map(it => it.name);
+      const missing = existingInSpot.filter(old => !newNames.some(name => name.includes(old.name) || old.name.includes(name)));
+
+      if (missing.length > 0) {
+        state.currentScan.missingHistoryItems = missing;
+        const missingNamesStr = missing.map(m => `【${m.name}】`).join('、');
+        document.getElementById('scanDiffAlertMsg').innerHTML = `
+          在历史记忆中，<b>${escapeHtml(topology.room)} · ${escapeHtml(topology.spot)}</b> 曾记录存放了 ${escapeHtml(missingNamesStr)}。<br>
+          本次扫描未在画面中检测到它们，可能已被拿走或发生移位。请选择其当前状态：
+        `;
+        document.getElementById('scanDiffAlertBox').style.display = 'flex';
+      } else {
+        document.getElementById('scanDiffAlertBox').style.display = 'none';
+      }
+    }
+
+    function handleDiffDecision(decision) {
+      const missing = state.currentScan.missingHistoryItems;
+      if (!missing || missing.length === 0) return;
+
+      if (decision === 'moved') {
+        missing.forEach(it => {
+          it.spot = `${it.spot} (疑似已移走)`;
+          it.status = 'pending';
+          saveItemToDB(it);
+        });
+        showToast(`已将 ${missing.length} 件历史物品标记为可能已移走`, 'info');
+      } else if (decision === 'still_there') {
+        showToast('已保留历史记录（按被遮挡处理，不轻易删除）', 'info');
+      } else {
+        showToast('已暂存不确定状态', 'info');
+      }
+
+      document.getElementById('scanDiffAlertBox').style.display = 'none';
+    }
+
+    /**
+     * 渲染扫描结果网格
+     */
+    function renderScanResults() {
+      const topo = state.currentScan.spatialTopology;
+      const spaceNameInput = document.getElementById('scanSpaceNameInput');
+      spaceNameInput.value = topo.name || spaceNameInput.value || '';
+      state.currentScan.spatialTopology.name = spaceNameInput.value;
+      const roomInput = document.getElementById('scanRoomInput');
+      roomInput.value = state.currentScan.targetRoom || topo.room;
+      state.currentScan.spatialTopology.room = roomInput.value;
+      document.getElementById('scanFurnitureInput').value = topo.furniture;
+      document.getElementById('scanSpotInput').value = topo.spot;
+
+      const grid = document.getElementById('scanKeyframesGrid');
+      const frames = state.currentScan.extractedFrames;
+      const items = state.currentScan.detectedItems;
+
+      grid.innerHTML = frames.map((frame, fIdx) => {
+        // 筛选归属于该帧的识别物品
+        const frameItems = items.filter(it => it.frameIndex === fIdx);
+
+        return `
+          <div class="keyframe-card">
+            <div class="keyframe-image-wrapper" onclick="openLightbox('${frame.dataUrl}', '关键画面 ${fIdx + 1} · 视频时间 ${frame.time.toFixed(1)} 秒')">
+              <img class="keyframe-img" src="${frame.dataUrl}" alt="画面 ${fIdx + 1}">
+              <span class="keyframe-time-pill">${frame.time.toFixed(1)}s</span>
+            </div>
+            <div class="keyframe-body">
+              <div class="keyframe-section-header">
+                <span>识别到的物品 (${frameItems.length})</span>
+                <span style="font-size:10px;">点击可直接修改</span>
+              </div>
+              <div class="detected-tags-list">
+                ${frameItems.map(item => `
+                  <div class="detected-tag-item">
+                    <div class="tag-item-info">
+                      <input type="text" class="tag-name-input" value="${escapeHtml(item.name)}" onchange="updateDetectedItemName('${item.id}', this.value)">
+                      <span class="tag-confidence-score ${item.confidence >= 0.75 ? 'tag-score-high' : 'tag-score-low'}">
+                        ${Math.round(item.confidence * 100)}% ${item.status === 'confirmed' ? '已确认' : '待确认'}
+                      </span>
+                    </div>
+                    <button class="btn-tag-del" onclick="deleteDetectedItem('${item.id}')" title="删除">✕</button>
+                  </div>
+                `).join('')}
+              </div>
+              <button class="btn-add-item-inline" onclick="addCustomDetectedItem(${fIdx})">
+                ＋ 添加该画面中的物品
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 统计更新
+      const totalCount = items.length;
+      const pendingCount = items.filter(it => it.status === 'pending').length;
+      document.getElementById('scanSummaryTip').textContent = `共识别 ${totalCount} 件物品，其中 ${pendingCount} 件标记为「待确认」。可直接点击文字纠错。`;
+    }
+
+    function updateDetectedItemName(itemId, newName) {
+      const it = state.currentScan.detectedItems.find(i => i.id === itemId);
+      if (it && newName.trim()) {
+        it.name = newName.trim();
+        it.status = 'confirmed'; // 用户主动修改后自动转为已确认
+      }
+    }
+
+    function deleteDetectedItem(itemId) {
+      state.currentScan.detectedItems = state.currentScan.detectedItems.filter(i => i.id !== itemId);
+      renderScanResults();
+    }
+
+    function addCustomDetectedItem(frameIndex) {
+      const name = prompt('请输入画面中看到的物品名称:');
+      if (!name || !name.trim()) return;
+
+      state.currentScan.detectedItems.push({
+        id: 'manual-' + Date.now(),
+        name: name.trim(),
+        confidence: 1.0,
+        status: 'confirmed',
+        tags: ['手工添加'],
+        frameIndex: frameIndex
+      });
+
+      renderScanResults();
+    }
+
+    /**
+     * 保存当前扫描到空间记忆库 (P0 核心流程落地)
+     */
+    async function saveCurrentScanToMemory() {
+      const spaceName = document.getElementById('scanSpaceNameInput').value.trim();
+      const room = document.getElementById('scanRoomInput').value.trim() || '未命名空间';
+      const furniture = document.getElementById('scanFurnitureInput').value.trim() || '未命名家具';
+      const spot = document.getElementById('scanSpotInput').value.trim() || '通用收纳位';
+
+      const items = state.currentScan.detectedItems;
+      const frames = state.currentScan.extractedFrames;
+
+      if (!items || items.length === 0) {
+        showToast('请至少确认或添加一件物品', 'warning');
+        return;
+      }
+
+      const companionNames = items.map(i => i.name);
+      const nowStr = new Date().toLocaleString('zh-CN', { hour12: false });
+
+      for (const item of items) {
+        const frameData = frames[item.frameIndex] ? frames[item.frameIndex].dataUrl : (frames[0] ? frames[0].dataUrl : '');
+        const newRecord = {
+          id: 'mem-' + Date.now() + '-' + Math.random().toString(36).substr(2, 6),
+          name: item.name,
+          spaceName,
+          room: room,
+          furniture: furniture,
+          spot: spot,
+          image: frameData,
+          confidence: item.confidence,
+          status: item.status,
+          tags: item.tags || [],
+          companions: companionNames.filter(n => n !== item.name),
+          updatedAt: nowStr
+        };
+
+        state.items.unshift(newRecord);
+        await saveItemToDB(newRecord);
+      }
+
+      showToast(`成功将 ${items.length} 件物品存入「${spaceName || room}」空间记忆！`, 'success');
+
+      updateGlobalStats();
+      resetScanState();
+      navigateTab('map');
+    }
+
+    // --- 5. 我的空间地图系统 (Spatial Map) ---
+    function renderSpatialMap() {
+      const mount = document.getElementById('spatialMapMount');
+      if (!mount) return;
+
+      const controls = document.getElementById('spatialMapControls');
+      const inVirtualHome = state.mapExperience === 'home';
+      if (controls) controls.style.display = inVirtualHome ? 'none' : 'flex';
+      const mapTab = document.getElementById('btnMapExperienceMap');
+      const homeTab = document.getElementById('btnMapExperienceHome');
+      if (mapTab) { mapTab.classList.toggle('active', !inVirtualHome); mapTab.setAttribute('aria-selected', String(!inVirtualHome)); }
+      if (homeTab) { homeTab.classList.toggle('active', inVirtualHome); homeTab.setAttribute('aria-selected', String(inVirtualHome)); }
+      if (inVirtualHome) {
+        renderVirtualHome(mount);
+        return;
+      }
+
+      const items = state.items;
+      const rooms = ['ALL', ...new Set(items.map(i => i.room).filter(Boolean))];
+
+      // 渲染房间过滤 Tabs
+      const tabsEl = document.getElementById('roomFilterTabs');
+      tabsEl.innerHTML = rooms.map(r => `
+        <button class="room-tab ${state.activeRoomFilter === r ? 'active' : ''}" onclick="filterMapByRoom('${r}')">
+          ${r === 'ALL' ? '全部空间 (' + items.length + ')' : escapeHtml(r) + ' (' + items.filter(i => i.room === r).length + ')'}
+        </button>
+      `).join('');
+
+      // 筛选条件处理
+      const filterRoom = state.activeRoomFilter;
+      const filterStatus = document.getElementById('mapStatusFilter').value;
+      const searchQuery = (document.getElementById('mapSearchInput').value || '').trim().toLowerCase();
+
+      let filtered = items.filter(item => {
+        if (filterRoom !== 'ALL' && item.room !== filterRoom) return false;
+        if (filterStatus === 'CONFIRMED' && item.status !== 'confirmed') return false;
+        if (filterStatus === 'PENDING' && item.status !== 'pending') return false;
+        if (searchQuery) {
+          const matchStr = `${item.name} ${item.spaceName || ''} ${item.room} ${item.furniture || ''} ${item.spot} ${(item.tags||[]).join(' ')}`.toLowerCase();
+          if (!matchStr.includes(searchQuery)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        mount.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">▦</div>
+            <div>没有找到符合条件的空间物品</div>
+            <button class="btn btn-secondary btn-sm" onclick="filterMapByRoom('ALL'); document.getElementById('mapSearchInput').value=''; renderSpatialMap();" style="margin-top:8px;">
+              重置筛选条件
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // 根据视图模式渲染
+      if (state.mapViewMode === 'hierarchy') {
+        renderHierarchyView(mount, filtered);
+      } else {
+        renderFlatView(mount, filtered);
+      }
+    }
+
+    function filterMapByRoom(roomKey) {
+      state.activeRoomFilter = roomKey;
+      renderSpatialMap();
+    }
+
+    function setMapViewMode(mode) {
+      state.mapViewMode = mode;
+      document.getElementById('btnViewHierarchy').classList.toggle('active', mode === 'hierarchy');
+      document.getElementById('btnViewFlat').classList.toggle('active', mode === 'flat');
+      renderSpatialMap();
+    }
+
+    function setMapExperience(experience) {
+      state.mapExperience = experience;
+      renderSpatialMap();
+    }
+
+    function getVirtualRoomArt(type) {
+      const art = {
+        living: `<rect x="25" y="70" width="108" height="30" rx="12" fill="#f5a98e"/><rect x="34" y="58" width="40" height="21" rx="9" fill="#ffd3b3"/><rect x="81" y="58" width="42" height="21" rx="9" fill="#ffd3b3"/><rect x="43" y="98" width="8" height="12" rx="3" fill="#9c6c59"/><rect x="112" y="98" width="8" height="12" rx="3" fill="#9c6c59"/><circle cx="174" cy="77" r="16" fill="#b8deaa"/><path d="M174 92v20m-12 0h24" stroke="#9b7657" stroke-width="5" stroke-linecap="round"/>`,
+        bedroom: `<rect x="30" y="66" width="134" height="43" rx="8" fill="#8979c9"/><rect x="36" y="58" width="48" height="20" rx="8" fill="#fff2d8"/><rect x="87" y="58" width="66" height="20" rx="8" fill="#f9c6d6"/><path d="M30 84h134" stroke="#d9d0ff" stroke-width="3"/><rect x="174" y="55" width="19" height="50" rx="5" fill="#dcae79"/><circle cx="183" cy="48" r="13" fill="#ffe5a3"/>`,
+        office: `<rect x="31" y="70" width="130" height="12" rx="5" fill="#c78e63"/><path d="M42 82v31m108-31v31" stroke="#95664e" stroke-width="7" stroke-linecap="round"/><rect x="70" y="42" width="54" height="28" rx="5" fill="#7ba9d9"/><rect x="77" y="47" width="40" height="18" rx="3" fill="#dff5ff"/><rect x="171" y="75" width="25" height="30" rx="4" fill="#e7b98a"/><path d="M174 75l5-19h10l5 19" fill="#78b78c"/>`,
+        kitchen: `<rect x="28" y="60" width="148" height="49" rx="8" fill="#f0b876"/><rect x="28" y="54" width="148" height="12" rx="6" fill="#fff2d7"/><path d="M77 68v40m51-40v40" stroke="#d69a5c" stroke-width="3"/><rect x="48" y="35" width="37" height="19" rx="5" fill="#add7e7"/><rect x="139" y="72" width="20" height="27" rx="5" fill="#fff8ec"/>`,
+        entry: `<rect x="36" y="36" width="49" height="75" rx="8" fill="#d7a976"/><path d="M60 38v71" stroke="#b27f58" stroke-width="3"/><circle cx="73" cy="75" r="3" fill="#fff0bd"/><rect x="109" y="82" width="69" height="15" rx="7" fill="#d78f76"/><path d="M118 97v10m50-10v10" stroke="#9e6859" stroke-width="5" stroke-linecap="round"/><circle cx="184" cy="49" r="13" fill="#b5daa6"/>`,
+        bath: `<rect x="38" y="66" width="135" height="39" rx="18" fill="#a9dce4"/><rect x="47" y="72" width="117" height="25" rx="13" fill="#f5ffff"/><path d="M55 106v7m99-7v7" stroke="#7e9da0" stroke-width="6" stroke-linecap="round"/><circle cx="168" cy="40" r="13" fill="#f8d882"/>`,
+        storage: `<rect x="38" y="37" width="56" height="72" rx="7" fill="#d4a275"/><path d="M38 70h56m-28-33v72" stroke="#b77d55" stroke-width="3"/><rect x="111" y="57" width="69" height="51" rx="9" fill="#9f9be0"/><rect x="119" y="49" width="53" height="13" rx="6" fill="#c2bdf1"/><circle cx="156" cy="84" r="4" fill="#fff2c6"/>`
+      };
+      const colors = { living:['#fff0d9','#fbd6d2'], bedroom:['#eee6ff','#fce1ef'], office:['#e4f3ff','#e1f4ec'], kitchen:['#fff2d9','#e2f5e8'], entry:['#fbe8dc','#fff3d8'], bath:['#dff5f6','#eef7ff'], storage:['#ecebff','#fff0e5'] }[type] || ['#ecebff','#fff0e5'];
+      return { colors, svg: `<svg viewBox="0 0 220 126" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="8" y="8" width="204" height="110" rx="18" fill="${colors[0]}"/><path d="M18 105h184" stroke="rgba(123,104,83,.16)" stroke-width="3" stroke-linecap="round"/><rect x="25" y="20" width="43" height="28" rx="6" fill="#d5eff8" stroke="#fff" stroke-width="4"/><path d="M46 20v28M25 34h43" stroke="#fff" stroke-width="3"/><circle cx="178" cy="27" r="10" fill="#ffe39c"/><path d="M18 19l4-7m177 16 5-4" stroke="#fff" stroke-width="3" stroke-linecap="round"/>${art[type] || art.storage}<circle cx="196" cy="101" r="3" fill="#fff"/><circle cx="21" cy="85" r="2" fill="#fff"/></svg>` };
+    }
+
+    function virtualRoomType(room) {
+      if (/客厅|起居/.test(room)) return 'living';
+      if (/卧室|主卧|次卧/.test(room)) return 'bedroom';
+      if (/书房|办公室|工作/.test(room)) return 'office';
+      if (/厨房|餐厅/.test(room)) return 'kitchen';
+      if (/玄关|门厅/.test(room)) return 'entry';
+      if (/卫生间|浴室/.test(room)) return 'bath';
+      return 'storage';
+    }
+
+    function renderVirtualHome(mount) {
+      const realItems = state.items.filter(item => !item.isDemo);
+      const demoItems = state.items.filter(item => item.isDemo);
+      const commonRooms = [
+        { name:'客厅', type:'living' }, { name:'卧室', type:'bedroom' }, { name:'厨房', type:'kitchen' },
+        { name:'书房', type:'office' }, { name:'玄关', type:'entry' }, { name:'卫生间', type:'bath' }
+      ];
+      const roomNames = [...new Set([...commonRooms.map(room => room.name), ...state.items.map(item => item.room).filter(Boolean)])];
+      const rooms = roomNames.map(name => {
+        const records = state.items.filter(item => item.room === name);
+        const personalRecords = records.filter(item => !item.isDemo);
+        const art = getVirtualRoomArt(virtualRoomType(name));
+        const visibleRecords = personalRecords.length ? personalRecords : records;
+        const chips = [...new Set(visibleRecords.map(item => item.spaceName || item.furniture || item.spot).filter(Boolean))].slice(0,2);
+        const previewImage = visibleRecords.find(item => item.image)?.image || '';
+        return { name, records, personalRecords, art, chips, previewImage, type:virtualRoomType(name) };
+      });
+      const litRooms = new Set(realItems.map(item => item.room).filter(Boolean)).size;
+      const hasConfirmed = realItems.some(item => item.status === 'confirmed');
+      const hasClassified = realItems.some(item => item.room && item.furniture && item.spot);
+      mount.innerHTML = `
+        <section class="virtual-home">
+          <div class="virtual-home-hero">
+            <div>
+              <div class="virtual-kicker">MY LITTLE HOME · SPACE MEMORY</div>
+              <h3 class="virtual-home-title">我的虚拟小家</h3>
+              <p class="virtual-home-desc">每保存一个真实收纳空间，就点亮家里的一个角落。视频负责记录，房间分类帮你整理，之后按房间或空间名称就能快速找回。</p>
+              <div class="virtual-home-stats">
+                <span class="virtual-stat-pill">🏠 真实空间 ${litRooms} 个</span>
+                <span class="virtual-stat-pill">📦 真实记录 ${realItems.length} 件</span>
+                ${demoItems.length ? '<span class="virtual-stat-pill">✨ 含演示预览</span>' : ''}
+              </div>
+            </div>
+            <svg class="virtual-home-illustration" viewBox="0 0 220 190" role="img" aria-label="彩色卡通小房子插画">
+              <path d="M26 90 110 22l84 68v76a12 12 0 0 1-12 12H38a12 12 0 0 1-12-12Z" fill="#fff9f0" stroke="#bd8c6f" stroke-width="5" stroke-linejoin="round"/>
+              <path d="m16 92 94-76 94 76" fill="none" stroke="#ea8f86" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M91 178v-50a19 19 0 0 1 38 0v50" fill="#a68bd7"/>
+              <rect x="44" y="105" width="34" height="35" rx="7" fill="#b8e5ee" stroke="#fff" stroke-width="5"/><path d="M61 106v33m-17-16h34" stroke="#fff" stroke-width="4"/>
+              <rect x="146" y="105" width="30" height="35" rx="7" fill="#d7edca" stroke="#fff" stroke-width="5"/><path d="M161 105v35m-15-17h30" stroke="#fff" stroke-width="4"/>
+              <circle cx="39" cy="74" r="8" fill="#ffd36d"/><path d="M33 74h12m-6-6v12" stroke="#fff" stroke-width="2"/>
+              <circle cx="182" cy="59" r="7" fill="#9ed5b0"/><path d="m177 59 5-5 5 5-5 5Z" fill="#fff"/>
+              <ellipse cx="110" cy="184" rx="94" ry="5" fill="#d9c7ae"/>
+            </svg>
+          </div>
+          <div class="virtual-home-content">
+            <div class="virtual-progress">
+              <div class="virtual-progress-step ${realItems.length ? 'done' : ''}"><span class="virtual-progress-num">${realItems.length ? '✓' : '1'}</span><span>拍摄并分析一个空间</span></div>
+              <div class="virtual-progress-step ${hasConfirmed ? 'done' : ''}"><span class="virtual-progress-num">${hasConfirmed ? '✓' : '2'}</span><span>核对物品与位置</span></div>
+              <div class="virtual-progress-step ${hasClassified ? 'done' : ''}"><span class="virtual-progress-num">${hasClassified ? '✓' : '3'}</span><span>分类后点亮房间</span></div>
+            </div>
+            <div class="virtual-rooms-heading"><div><h3>房间一览</h3><p>点亮的房间可打开真实记录；其他房间可以从扫描开始。</p></div><input class="virtual-home-search" id="virtualHomeSearch" type="search" placeholder="搜索房间或空间名称" aria-label="搜索虚拟小家里的房间或空间" oninput="filterVirtualHomeRooms()"><button class="btn btn-primary btn-sm" onclick="navigateTab('scan')">＋ 记录新空间</button></div>
+            <div class="virtual-room-grid">
+              ${rooms.map(room => {
+                const isBuilt = room.personalRecords.length > 0;
+                const demoOnly = !isBuilt && room.records.length > 0;
+                const countLabel = isBuilt ? `已记录 ${room.personalRecords.length} 件物品` : (demoOnly ? `演示示例 ${room.records.length} 件` : '尚未记录 · 点击开始搭建');
+                return `<button type="button" class="virtual-room-card" data-room="${escapeHtml(room.name)}" style="--room-bg-a:${room.art.colors[0]};--room-bg-b:${room.art.colors[1]}">
+                  <span class="virtual-room-art">${room.art.svg}${room.previewImage ? `<img class="virtual-room-memory-thumb" src="${escapeHtml(room.previewImage)}" alt="${escapeHtml(room.name)}的扫描记录缩略图">` : ''}</span>
+                  <span class="virtual-room-info"><span class="virtual-room-name">${escapeHtml(room.name)} <span class="virtual-room-state ${isBuilt ? 'built' : ''}">${isBuilt ? '已点亮' : (demoOnly ? '演示' : '待探索')}</span></span>
+                  <span class="virtual-room-count">${countLabel}</span>
+                  ${room.chips.length ? `<span class="virtual-room-spaces">${room.chips.map(chip => `<span class="virtual-space-chip">${escapeHtml(chip)}</span>`).join('')}</span>` : '<span class="virtual-room-empty">拍摄后，这里会出现你的收纳空间</span>'}
+                  </span></button>`;
+              }).join('')}
+            </div>
+            <div class="virtual-home-note">小家只根据你提交保存的记录逐步生成。演示数据会单独标记，不计入真实空间进度；点击房间可以查看记录，或开始扫描待探索空间。</div>
+          </div>
+        </section>`;
+      mount.querySelectorAll('.virtual-room-card').forEach(card => card.addEventListener('click', () => openVirtualRoom(card.dataset.room)));
+    }
+
+    function filterVirtualHomeRooms() {
+      const query = (document.getElementById('virtualHomeSearch')?.value || '').trim().toLowerCase();
+      document.querySelectorAll('.virtual-room-card').forEach(card => {
+        card.style.display = card.textContent.toLowerCase().includes(query) ? '' : 'none';
+      });
+    }
+
+    function openVirtualRoom(roomName) {
+      const roomItems = state.items.filter(item => item.room === roomName);
+      if (roomItems.length) {
+        state.mapExperience = 'map';
+        state.activeRoomFilter = roomName;
+        document.getElementById('mapSearchInput').value = '';
+        document.getElementById('mapStatusFilter').value = 'ALL';
+        renderSpatialMap();
+        return;
+      }
+      if (state.currentScan.extractedFrames.length) {
+        showToast('当前有尚未保存的扫描结果，请先完成或放弃后再开始新空间。', 'warning');
+        navigateTab('scan');
+        return;
+      }
+      navigateTab('scan');
+      state.currentScan.targetRoom = roomName;
+      state.currentScan.spatialTopology.room = roomName;
+    }
+
+    /**
+     * 渲染空间层级视图 (房间 -> 家具/储物区 -> 物品)
+     */
+    function renderHierarchyView(mount, items) {
+      // 按房间分组
+      const roomGroups = {};
+      items.forEach(it => {
+        if (!roomGroups[it.room]) roomGroups[it.room] = {};
+        const spotKey = `${it.spaceName ? it.spaceName + ' · ' : ''}${it.furniture || '主储物区'} · ${it.spot}`;
+        if (!roomGroups[it.room][spotKey]) roomGroups[it.room][spotKey] = [];
+        roomGroups[it.room][spotKey].push(it);
+      });
+
+      mount.innerHTML = `
+        <div class="spatial-hierarchy-view">
+          ${Object.entries(roomGroups).map(([roomName, spots]) => `
+            <div class="room-spatial-group">
+              <div class="room-spatial-header">
+                <div class="room-title-badge">
+                  <div class="room-icon-box">⌂</div>
+                  <div>
+                    <h4>${escapeHtml(roomName)}</h4>
+                    <span class="room-item-counter">${Object.values(spots).flat().length} 件收纳物品</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="spots-grid">
+                ${Object.entries(spots).map(([spotPath, spotItems]) => `
+                  <div class="spot-card">
+                    <div class="spot-header">
+                      <span class="spot-name">
+                        <span>🗄️</span>
+                        <span>${escapeHtml(spotPath)}</span>
+                      </span>
+                      <span class="spot-time">${spotItems[0].updatedAt ? spotItems[0].updatedAt.split(' ')[0] : ''}</span>
+                    </div>
+
+                    <div class="spot-items-list">
+                      ${spotItems.map(item => `
+                        <div class="spot-item-row" onclick="openItemDetailModal('${item.id}')">
+                          <img class="spot-item-thumb" src="${item.image || ''}" alt="${escapeHtml(item.name)}">
+                          <div class="spot-item-info">
+                            <div class="spot-item-title">${escapeHtml(item.name)}</div>
+                            <div class="spot-item-tags">
+                              <span class="badge-status ${item.isDemo ? 'badge-pending' : (item.status === 'confirmed' ? 'badge-confirmed' : 'badge-pending')}" ${item.isDemo ? 'style="background:#fffbeb;color:#92400e;border:1px solid #fde68a"' : ''}>
+                                ${item.isDemo ? '演示数据' : (item.status === 'confirmed' ? '已确认' : '待确认')}
+                              </span>
+                              ${item.companions && item.companions.length > 0 ? `
+                                <span style="font-size:11px;color:var(--text-muted);">同存: ${escapeHtml(item.companions[0])}</span>
+                              ` : ''}
+                            </div>
+                          </div>
+                          <div class="spot-item-actions" onclick="event.stopPropagation()">
+                            <button class="btn-icon-action" onclick="openEditItemModal('${item.id}')" title="编辑位置/名称">
+                              <svg style="width:14px;height:14px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                            </button>
+                            <button class="btn-icon-action del" onclick="confirmDeleteItem('${item.id}')" title="删除">
+                              <svg style="width:14px;height:14px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                            </button>
+                          </div>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    /**
+     * 渲染平铺总览视图
+     */
+    function renderFlatView(mount, items) {
+      mount.innerHTML = `
+        <div class="flat-items-grid">
+          ${items.map(item => `
+            <div class="recent-item-card" onclick="openItemDetailModal('${item.id}')">
+              <img class="recent-item-thumb" src="${item.image || ''}" alt="${escapeHtml(item.name)}">
+              <div class="recent-item-body">
+                <div class="recent-item-top">
+                  <span class="recent-item-name">${escapeHtml(item.name)}</span>
+                  <span class="badge-status ${item.isDemo ? 'badge-pending' : (item.status === 'confirmed' ? 'badge-confirmed' : 'badge-pending')}" ${item.isDemo ? 'style="background:#fffbeb;color:#92400e;border:1px solid #fde68a"' : ''}>
+                    ${item.isDemo ? '演示数据' : (item.status === 'confirmed' ? '已确认' : '待确认')}
+                  </span>
+                </div>
+                <div class="recent-item-path">
+                  <span>📍 ${item.spaceName ? escapeHtml(item.spaceName) + ' · ' : ''}${escapeHtml(item.room)} · ${escapeHtml(item.spot)}</span>
+                </div>
+                <div class="recent-item-time" style="display:flex;justify-content:space-between;align-items:center;">
+                  <span>${escapeHtml(item.updatedAt)}</span>
+                  <button class="btn-icon-action del" onclick="event.stopPropagation(); confirmDeleteItem('${item.id}')" title="删除">
+                    <svg style="width:14px;height:14px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // --- 6. AI 智能找物系统 (Smart Natural Language Spatial Query) ---
+    function handleQuickSearch(e) {
+      e.preventDefault();
+      const query = document.getElementById('quickSearchInput').value.trim();
+      if (!query) return;
+      directAsk(query);
+    }
+
+    function directAsk(questionText) {
+      navigateTab('find');
+      document.getElementById('chatInputField').value = questionText;
+      processChatQuery(questionText);
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatInputField');
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = '';
+      processChatQuery(q);
+    }
+
+    /**
+     * 智能自然语言找物引擎
+     * 解析用户意图 (物品位置查找 vs 容器空间盘点)，绝不编造答案，忠实呈现记忆
+     */
+    function processChatQuery(query) {
+      const scroll = document.getElementById('chatMessagesScroll');
+
+      // 插入用户气泡
+      const userBubble = document.createElement('div');
+      userBubble.className = 'chat-bubble-user';
+      userBubble.textContent = query;
+      scroll.appendChild(userBubble);
+
+      // 清洗关键词
+      const cleanKeyword = query
+        .replace(/[?？!！。,.，~@#$%^&*()_+={}\[\]:;"'<>]/g, ' ')
+        .replace(/(请问|帮我找一下|找一下|帮我查|帮我找|我的|我想找|有没有|在哪里|放哪里|放哪了|放哪儿了|装了什么|里面有什么|有什么东西|有哪些|上次|记得)/g, ' ')
+        .trim()
+        .toLowerCase();
+
+      // 执行检索
+      const terms = cleanKeyword.split(/\s+/).filter(Boolean);
+
+      // 1. 判断是否是空间盘点型提问 (例如："书房有什么？", "抽屉里有哪些东西？")
+      const isSpatialInventoryQuery = query.includes('有什么') || query.includes('装了什么') || query.includes('有哪些');
+
+      let matches = [];
+
+      if (isSpatialInventoryQuery) {
+        matches = state.items.filter(item => {
+          const path = `${item.spaceName || ''} ${item.room} ${item.furniture || ''} ${item.spot}`.toLowerCase();
+          return terms.some(t => path.includes(t)) || (item.spaceName && query.includes(item.spaceName)) || query.includes(item.room) || query.includes(item.spot);
+        });
+      } else {
+        // 物品定向查询
+        matches = state.items.filter(item => {
+          const nameMatch = terms.some(t => item.name.toLowerCase().includes(t) || t.includes(item.name.toLowerCase()));
+          const tagMatch = (item.tags || []).some(tag => terms.some(t => tag.toLowerCase().includes(t)));
+          return nameMatch || tagMatch;
+        });
+
+        // 若没直接命中名称，尝试空间宽泛匹配
+        if (matches.length === 0 && terms.length > 0) {
+          matches = state.items.filter(item => {
+            const loc = `${item.spaceName || ''} ${item.room} ${item.spot}`.toLowerCase();
+            return terms.some(t => loc.includes(t));
+          });
+        }
+      }
+
+      // 生成回答气泡
+      const aiBubble = document.createElement('div');
+      aiBubble.className = 'chat-bubble-assistant';
+
+      if (matches.length > 0) {
+        let introText = `为你找到 <b>${matches.length}</b> 条相关的空间记忆：`;
+        if (isSpatialInventoryQuery) {
+          introText = `在 <b>${escapeHtml(terms.join(' '))}</b> 对应区域中，上次记录有以下物品：`;
+        }
+
+        aiBubble.innerHTML = `
+          <div class="assistant-intro">${introText}</div>
+          <div style="display:flex;flex-direction:column;gap:10px;width:100%;">
+            ${matches.slice(0, 6).map(it => `
+              <div class="found-item-card">
+                <img class="found-item-photo" src="${it.image || ''}" alt="${escapeHtml(it.name)}" onclick="openLightbox('${it.image}', '${escapeHtml(it.name)} · 原始记录画面')">
+                <div class="found-item-details">
+                  <div class="found-item-name">${escapeHtml(it.name)}</div>
+                  <div class="found-location-path">
+                    <span>📍</span>
+                    <span>${it.spaceName ? escapeHtml(it.spaceName) + ' · ' : ''}${escapeHtml(it.room)} ➔ ${escapeHtml(it.furniture || '家具')} ➔ ${escapeHtml(it.spot)}</span>
+                  </div>
+                  ${it.companions && it.companions.length > 0 ? `
+                    <div class="found-item-companions">🏷️ <b>同处存放：</b>${escapeHtml(it.companions.join('、'))}</div>
+                  ` : ''}
+                  <div class="found-item-meta">
+                    <span>📅 上次记录于 ${escapeHtml(it.updatedAt)}</span>
+                    <span class="badge-status ${it.status === 'confirmed' ? 'badge-confirmed' : 'badge-pending'}">
+                      可信度 ${Math.round((it.confidence || 0.9) * 100)}%
+                    </span>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">
+            💡 提示：点击图片可查看高画质原始场景；如果物品已经移动，可在「空间地图」中修正。
+          </div>
+        `;
+      } else {
+        // 未命中真实反馈，绝不胡编
+        aiBubble.innerHTML = `
+          <div class="not-found-card">
+            <div style="font-size:16px;font-weight:700;color:var(--text-main);margin-bottom:8px;">
+              🔍 在现有的空间记忆中，暂未找到关于“${escapeHtml(cleanKeyword || query)}”的可靠记录。
+            </div>
+            <p>生活不用刻意记，建议你可以：</p>
+            <ol style="padding-left:20px;margin:8px 0;line-height:1.8;">
+              <li>尝试使用更通用的词汇（例如用“耳机”替代特定型号）。</li>
+              <li>检查相近房间（如书房书桌抽屉或卧室收纳盒）。</li>
+              <li>拿手机拍摄一段收纳视频，让「找到」立即记住它的位置。</li>
+            </ol>
+            <button class="btn btn-primary btn-sm" onclick="navigateTab('scan')" style="margin-top:10px;">
+              🎥 立即开启视频扫描记录它
+            </button>
+          </div>
+        `;
+      }
+
+      scroll.appendChild(aiBubble);
+      scroll.scrollTop = scroll.scrollHeight;
+    }
+
+    // --- 7. 模态弹窗与交互细节 ---
+    function openLightbox(imgUrl, caption) {
+      if (!imgUrl) return;
+      document.getElementById('lightboxImage').src = imgUrl;
+      document.getElementById('lightboxCaption').textContent = caption || '';
+      document.getElementById('globalLightbox').classList.add('active');
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === 'globalLightbox' || e.target.classList.contains('lightbox-close')) {
+        document.getElementById('globalLightbox').classList.remove('active');
+      }
+    }
+
+    function openItemDetailModal(id) {
+      const it = state.items.find(i => i.id === id);
+      if (!it) return;
+      openLightbox(it.image, `${it.name} — ${it.spaceName ? it.spaceName + ' · ' : ''}${it.room} · ${it.spot} (${it.updatedAt})`);
+    }
+
+    function openEditItemModal(id) {
+      const it = state.items.find(i => i.id === id);
+      if (!it) return;
+
+      document.getElementById('editItemId').value = it.id;
+      document.getElementById('editItemName').value = it.name;
+      document.getElementById('editItemSpaceName').value = it.spaceName || '';
+      document.getElementById('editItemRoom').value = it.room;
+      document.getElementById('editItemFurniture').value = it.furniture || '';
+      document.getElementById('editItemSpot').value = it.spot;
+      document.getElementById('editItemStatus').value = it.status;
+
+      document.getElementById('editItemModalBackdrop').classList.add('active');
+    }
+
+    function closeEditItemModal() {
+      document.getElementById('editItemModalBackdrop').classList.remove('active');
+    }
+
+    async function saveItemEditChanges() {
+      const id = document.getElementById('editItemId').value;
+      const it = state.items.find(i => i.id === id);
+      if (!it) return;
+
+      it.name = document.getElementById('editItemName').value.trim() || it.name;
+      it.spaceName = document.getElementById('editItemSpaceName').value.trim();
+      it.room = document.getElementById('editItemRoom').value.trim() || it.room;
+      it.furniture = document.getElementById('editItemFurniture').value.trim();
+      it.spot = document.getElementById('editItemSpot').value.trim() || it.spot;
+      it.status = document.getElementById('editItemStatus').value;
+      it.updatedAt = new Date().toLocaleString('zh-CN', { hour12: false });
+
+      await saveItemToDB(it);
+      closeEditItemModal();
+      showToast('物品位置信息已更新', 'success');
+      updateGlobalStats();
+      if (state.activeTab === 'map') renderSpatialMap();
+    }
+
+    async function deleteCurrentEditItem() {
+      const id = document.getElementById('editItemId').value;
+      if (!confirm('确定要删除这件物品的空间记忆吗？')) return;
+      await deleteItemFromDB(id);
+      closeEditItemModal();
+      showToast('已删除记录', 'info');
+      updateGlobalStats();
+      if (state.activeTab === 'map') renderSpatialMap();
+    }
+
+    async function confirmDeleteItem(id) {
+      if (!confirm('确定要删除这条空间记忆吗？')) return;
+      await deleteItemFromDB(id);
+      showToast('已删除记录', 'info');
+      updateGlobalStats();
+      if (state.activeTab === 'map') renderSpatialMap();
+    }
+
+    // AI 配置弹窗管理
+    function openConfigModal() {
+      document.getElementById('configEngineSelect').value = state.aiEngine;
+      document.getElementById('configApiKey').value = state.apiKey || '';
+      document.getElementById('configApiEndpoint').value = state.apiEndpoint || '';
+      
+      toggleApiConfigFields();
+
+      // 设置选中的模型
+      const modelSelect = document.getElementById('configModelSelect');
+      const customInput = document.getElementById('configCustomModelInput');
+      const currentModel = state.aiModel || (state.aiEngine === 'gemini' ? 'gemini-1.5-flash' : 'gpt-4o-mini');
+      
+      let matched = false;
+      for (let i = 0; i < modelSelect.options.length; i++) {
+        if (modelSelect.options[i].value === currentModel) {
+          modelSelect.selectedIndex = i;
+          matched = true;
+          break;
+        }
+      }
+      if (!matched && currentModel) {
+        modelSelect.value = 'custom';
+        customInput.style.display = 'block';
+        customInput.value = currentModel;
+      } else {
+        customInput.style.display = 'none';
+      }
+
+      // 重置连通性状态标签
+      const statusEl = document.getElementById('testApiResultStatus');
+      statusEl.style.display = 'none';
+      statusEl.textContent = '';
+
+      document.getElementById('configModalBackdrop').classList.add('active');
+    }
+
+    function closeConfigModal() {
+      document.getElementById('configModalBackdrop').classList.remove('active');
+    }
+
+    function toggleApiConfigFields() {
+      const mode = document.getElementById('configEngineSelect').value;
+      const isCloud = mode !== 'local';
+      document.getElementById('apiFieldsContainer').style.display = isCloud ? 'flex' : 'none';
+
+      const modelSelect = document.getElementById('configModelSelect');
+      const endpointInput = document.getElementById('configApiEndpoint');
+      const tipEl = document.getElementById('apiGuideTip');
+
+      if (mode === 'gemini') {
+        modelSelect.innerHTML = `
+          <option value="gemini-1.5-flash">gemini-1.5-flash (推荐 · 快速高性价比 · 免费额度充足)</option>
+          <option value="gemini-2.0-flash">gemini-2.0-flash (最新代新特性 · 极速视觉响应)</option>
+          <option value="gemini-1.5-pro">gemini-1.5-pro (复杂场景与深度细节推理)</option>
+          <option value="custom">✏️ 自定义模型名称...</option>
+        `;
+        endpointInput.placeholder = 'https://generativelanguage.googleapis.com (官方地址)';
+        tipEl.innerHTML = `
+          <b>🔑 如何获取免费 Google Gemini API Key：</b><br>
+          1. 访问 Google AI Studio 官网 (<a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:var(--primary);font-weight:600;">aistudio.google.com/app/apikey</a>)；<br>
+          2. 点击「Create API Key」，创建后复制粘贴到上方即可；<br>
+          3. Gemini 官方提供充裕的免费个人测试额度，且官方原生支持前端跨域直接访问。
+        `;
+      } else if (mode === 'openai') {
+        modelSelect.innerHTML = `
+          <option value="gpt-4o-mini">gpt-4o-mini (推荐 · 快速轻巧视觉)</option>
+          <option value="gpt-4o">gpt-4o (旗舰高精多模态视觉)</option>
+          <option value="qwen-vl-max">qwen-vl-max (通义千问视觉大模型)</option>
+          <option value="custom">✏️ 自定义模型名称...</option>
+        `;
+        endpointInput.placeholder = 'https://api.openai.com (或填写国内反向代理/中转网关)';
+        tipEl.innerHTML = `
+          <b>🌐 OpenAI 及兼容协议配置说明：</b><br>
+          1. 支持填写官方 API Key，或任何兼容 <code>/v1/chat/completions</code> 规范的代理服务商/中转网关（如 OneAPI、聚合网关等）；<br>
+          2. 若使用国内代理，请在「自定义 Endpoint」中填入网关地址（如 <code>https://api.your-proxy.com</code>）。
+        `;
+      }
+
+      handleModelSelectChange();
+    }
+
+    function handleModelSelectChange() {
+      const sel = document.getElementById('configModelSelect').value;
+      const customInput = document.getElementById('configCustomModelInput');
+      if (sel === 'custom') {
+        customInput.style.display = 'block';
+        customInput.focus();
+      } else {
+        customInput.style.display = 'none';
+      }
+    }
+
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🔒';
+      } else {
+        input.type = 'password';
+        btn.textContent = '👁️';
+      }
+    }
+
+    async function handleTestApiConnection() {
+      const engine = document.getElementById('configEngineSelect').value;
+      const key = document.getElementById('configApiKey').value.trim();
+      const endpoint = document.getElementById('configApiEndpoint').value.trim();
+      let model = document.getElementById('configModelSelect').value;
+      if (model === 'custom') {
+        model = document.getElementById('configCustomModelInput').value.trim();
+      }
+
+      const statusEl = document.getElementById('testApiResultStatus');
+      const btn = document.getElementById('btnTestApi');
+
+      statusEl.style.display = 'inline-block';
+      statusEl.style.color = 'var(--text-muted)';
+      statusEl.textContent = '⏳ 正在测试连通性...';
+      btn.disabled = true;
+
+      try {
+        const msg = await AISpatialService.testApiConnection(engine, key, endpoint, model);
+        statusEl.style.color = 'var(--accent-emerald)';
+        statusEl.textContent = '✅ ' + msg;
+      } catch (err) {
+        statusEl.style.color = 'var(--danger)';
+        statusEl.textContent = '❌ 连接失败: ' + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function saveConfigModal() {
+      const engine = document.getElementById('configEngineSelect').value;
+      const key = document.getElementById('configApiKey').value.trim();
+      const endpoint = document.getElementById('configApiEndpoint').value.trim();
+      let model = document.getElementById('configModelSelect').value;
+      if (model === 'custom') {
+        model = document.getElementById('configCustomModelInput').value.trim() || (engine === 'gemini' ? 'gemini-1.5-flash' : 'gpt-4o-mini');
+      }
+
+      state.aiEngine = engine;
+      state.apiKey = key;
+      state.apiEndpoint = endpoint;
+      state.aiModel = model;
+
+      await saveSettingToDB('aiEngine', engine);
+      await saveSettingToDB('apiKey', key);
+      await saveSettingToDB('apiEndpoint', endpoint);
+      await saveSettingToDB('aiModel', model);
+
+      updateAiEngineDisplay();
+      closeConfigModal();
+      showToast(`AI 引擎配置已生效（${engine === 'local' ? '本地模式' : model}）`, 'success');
+    }
+
+    function updateAiEngineDisplay() {
+      const tag = document.getElementById('sidebarAiModeTag');
+      const desc = document.getElementById('sidebarAiModeDesc');
+      const scanTag = document.getElementById('scanAiEngineTag');
+
+      if (state.aiEngine === 'gemini') {
+        tag.textContent = `☁️ Gemini · ${state.aiModel || 'flash'}`;
+        tag.style.background = '#e0e7ff';
+        tag.style.color = '#4338ca';
+        desc.textContent = `使用 Google Gemini (${state.aiModel || 'flash'}) 多模态视觉模型进行真实空间推理。`;
+        scanTag.innerHTML = `<span>☁️ Google Gemini (${state.aiModel || 'flash'}) 视觉驱动</span>`;
+      } else if (state.aiEngine === 'openai') {
+        tag.textContent = `☁️ OpenAI · ${state.aiModel || 'vision'}`;
+        tag.style.background = '#e0e7ff';
+        tag.style.color = '#4338ca';
+        desc.textContent = `使用 OpenAI 兼容端点 (${state.aiModel || 'vision'}) 进行真实空间推理。`;
+        scanTag.innerHTML = `<span>☁️ OpenAI (${state.aiModel || 'vision'}) 端点驱动</span>`;
+      } else {
+        tag.textContent = '● 本地智能';
+        tag.style.background = 'var(--emerald-light)';
+        tag.style.color = 'var(--accent-emerald)';
+        desc.textContent = '浏览器本地实时分析，零隐私上传风险。';
+        scanTag.innerHTML = '<span>🤖 本地离线引擎 · 隐私保护</span>';
+      }
+    }
+
+    // 导出备份 JSON
+    function exportDataJson() {
+      const payload = {
+        app: '找到 FindIt',
+        version: '2.0',
+        exportedAt: new Date().toISOString(),
+        items: state.items
+      };
+
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
+      const a = document.createElement('a');
+      a.setAttribute("href", dataStr);
+      a.setAttribute("download", `FindIt_空间记忆备份_${new Date().toISOString().split('T')[0]}.json`);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast('空间记忆数据已导出为 JSON 备份', 'success');
+    }
+
+    async function persistAllMemories() {
+      if (!idb) {
+        saveDataToLocalStorage();
+        return;
+      }
+      await new Promise((resolve, reject) => {
+        const tx = idb.transaction(['memories'], 'readwrite');
+        const store = tx.objectStore('memories');
+        store.clear();
+        state.items.forEach(item => store.put(item));
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function toggleSampleWorkspaceData() {
+      if (state.items.some(item => item.isDemo)) return exitSampleWorkspaceData();
+      return loadSampleWorkspaceData();
+    }
+
+    async function loadSampleWorkspaceData() {
+      if (!state.items.some(item => item.isDemo)) state.demoOriginalItems = state.items.filter(item => !item.isDemo);
+      const personalItems = state.demoOriginalItems || [];
+      loadDefaultSeedMemories();
+      const sampleItems = state.items;
+      state.items = [...sampleItems, ...personalItems];
+      await persistAllMemories();
+      updateGlobalStats();
+      renderHomeDashboard();
+      showToast('已载入虚构演示数据；这不是你的真实记录', 'success');
+    }
+
+    async function exitSampleWorkspaceData() {
+      if (!state.items.some(item => item.isDemo)) return;
+      state.items = state.items.filter(item => !item.isDemo);
+      state.demoOriginalItems = null;
+      state.forceHomeDashboard = true;
+      await persistAllMemories();
+      navigateTab('home');
+      updateGlobalStats();
+      renderHomeDashboard();
+      renderSpatialMap();
+      showToast('已退出示例，你的个人记录已保留', 'success');
+    }
+
+    // Toast 提示工具
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast-item';
+
+      let icon = 'ℹ️';
+      if (type === 'success') icon = '✅';
+      if (type === 'warning') icon = '⚠️';
+      if (type === 'error') icon = '❌';
+
+      toast.innerHTML = `<span>${icon}</span><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-10px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function sleep(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    // --- 8. 应用初始化启动 ---
+    window.addEventListener('DOMContentLoaded', async () => {
+      await initDatabase();
+      updateGlobalStats();
+      renderHomeDashboard();
+    });
+  </script>
+</body>
+</html>

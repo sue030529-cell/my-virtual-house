@@ -1,0 +1,26 @@
+<view class="page">
+  <view class="intro">
+    <view class="eyebrow">FINDIT · 找到</view>
+    <view class="title">你的生活，值得被记住</view>
+    <view class="muted">记录收纳位置，需要时一句话找回来。</view>
+  </view>
+  <view class="summary card">
+    <view><view class="count">{{items.length}}</view><view class="muted">我的记录</view></view>
+    <view class="privacy"><text class="lock">🔒</text><text>仅当前微信账号可见</text></view>
+  </view>
+  <button class="primary-btn" bindtap="goAdd">＋ 记录一个物品</button>
+  <view class="section-head"><text>我的记录</text><text class="muted">{{items.length}} 条</text></view>
+  <view wx:if="{{loading}}" class="muted loading">正在读取你的记录…</view>
+  <view wx:elif="{{items.length === 0}}" class="card empty">
+    <view class="empty-icon">📦</view><view class="empty-title">这里还没有你的记录</view>
+    <view class="muted">先添加一件常找的物品，建立自己的空间记忆。</view>
+    <button class="text-btn" bindtap="goAdd">添加第一条记录</button>
+  </view>
+  <view wx:else>
+    <view class="item card" wx:for="{{items}}" wx:key="_id">
+      <view class="item-main"><view class="item-name">{{item.name}}</view><view class="muted">📍 {{item.room}} · {{item.place}}</view></view>
+      <view class="delete" data-id="{{item._id}}" bindtap="removeItem">删除</view>
+    </view>
+  </view>
+  <view class="footnote">记录按微信账号隔离并保存在云端。当前基础版支持手动记录；视频扫描与 AI 识别仍在网页原型中。</view>
+</view>

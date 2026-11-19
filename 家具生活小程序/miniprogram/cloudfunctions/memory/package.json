@@ -1,0 +1,7 @@
+{
+  "name": "memory",
+  "version": "1.0.0",
+  "description": "FindIt account-isolated memory API",
+  "main": "index.js",
+  "dependencies": { "wx-server-sdk": "latest" }
+}

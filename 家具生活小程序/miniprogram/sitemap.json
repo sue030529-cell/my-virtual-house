@@ -1,0 +1,1 @@
+{ "desc": "FindIt pages", "rules": [{ "action": "allow", "page": "*" }] }
