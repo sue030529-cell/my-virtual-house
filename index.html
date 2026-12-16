@@ -2577,6 +2577,7 @@
     .input-field:focus,.topology-input:focus{border-color:var(--taffy);box-shadow:0 0 0 3px #d17f6030}
     @media(max-width:720px){.dropzone-title{display:none}.scan-header h3{font-size:17px}.branch-line{gap:6px}}
 #scanAiEngineTag{cursor:pointer;border:0;min-height:32px}#scanAiEngineTag:after{content:" · 设置 ›"} .scan-header{align-items:center;flex-direction:row;gap:8px}.hero-banner .album-print::after{content:none}
+@media(max-width:900px){.top-header .header-actions{margin-top:10px;flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -2644,6 +2645,7 @@
           <h2 id="pageMainHeading">你的生活，值得被记住</h2>
           <p id="pageSubHeading">记录每件小物，也点亮家里的每个角落。</p>
         </div>
+<div class="header-actions"><span class="status-pill" id="localStatus" role="status">检查本地存储中</span><button class="btn btn-secondary btn-sm" onclick="exportDataJson()">↓ 导出备份</button></div>
       </header>
       <!-- =====================================================================
            页面一：首页 (Home Dashboard)
@@ -2651,26 +2653,26 @@
       <section id="view-home" class="view-section active">
         
 
-        <div class="welcome-card" id="firstUseWelcome" style="display:none;">
-          <div>
-            <div class="welcome-eyebrow">Welcome home</div>
-            <h3>从一个抽屉开始，<br><em>慢慢记住整个家。</em></h3>
-            <p>忘了放在哪儿，随时问找找。</p>
-            <div class="welcome-actions">
-              <button class="btn btn-primary btn-lg" onclick="navigateTab('scan')">开始记录</button>
-              <button class="btn btn-secondary demo-toggle-button" onclick="toggleSampleWorkspaceData()">查看示例</button>
-            </div>
-          </div>
-          <div class="welcome-preview">
 
-            <strong>第一次使用，只需三步</strong>
-            <div class="welcome-step"><b>01</b><span>拍摄或上传一个收纳空间</span></div>
-            <div class="welcome-step"><b>02</b><span>检查识别到的物品和位置</span></div>
-            <div class="welcome-step"><b>03</b><span>保存后再用一句话查找</span></div>
-          </div>
-          <div class="demo-note">示例与个人记录分开保存。</div>
-        </div>
-        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         <!-- 核心 Hero Banner -->
         <div class="hero-banner">
           <div>
@@ -2768,7 +2770,26 @@
         <div class="recent-grid" id="homeRecentGrid">
           <!-- 动态注入最近物品 -->
         </div>
+        <div class="welcome-card" id="firstUseWelcome" style="display:none;">
+          <div>
+            <div class="welcome-eyebrow">Welcome home</div>
+            <h3>从一个抽屉开始，<br><em>慢慢记住整个家。</em></h3>
+            <p>忘了放在哪儿，随时问找找。</p>
+            <div class="welcome-actions">
+              <button class="btn btn-primary btn-lg" onclick="navigateTab('scan')">开始记录</button>
+              <button class="btn btn-secondary demo-toggle-button" onclick="toggleSampleWorkspaceData()">查看示例</button>
+            </div>
+          </div>
+          <div class="welcome-preview">
 
+            <strong>第一次使用，只需三步</strong>
+            <div class="welcome-step"><b>01</b><span>拍摄或上传一个收纳空间</span></div>
+            <div class="welcome-step"><b>02</b><span>检查识别到的物品和位置</span></div>
+            <div class="welcome-step"><b>03</b><span>保存后再用一句话查找</span></div>
+          </div>
+          <div class="demo-note">示例与个人记录分开保存。</div>
+        </div>
+        
         </section>
 
       <!-- =====================================================================
@@ -3270,7 +3291,7 @@
       activeTab: 'home',
       navHistory: ['home'],
       demoOriginalItems: null,
-      forceHomeDashboard: false,
+
       activeRoomFilter: 'ALL',
       mapExperience: 'home',
       mapViewMode: 'hierarchy', // 'hierarchy' | 'flat'
@@ -3661,19 +3682,19 @@
     function updateGlobalStats() {
       const items = state.items;
       const hasItems = items.length > 0;
-      const showHomeDashboard = hasItems || state.forceHomeDashboard;
-      const welcome = document.getElementById('firstUseWelcome');
-      const hero = document.querySelector('#view-home .hero-banner');
-      const search = document.querySelector('#view-home .quick-search-box');
-      const stats = document.querySelector('#view-home .stats-grid');
-      const sectionTitle = document.querySelector('#view-home .section-title');
-      const recentGrid = document.getElementById('homeRecentGrid');
-      if (welcome) welcome.style.display = showHomeDashboard ? 'none' : 'grid';
-      if (hero) hero.style.display = showHomeDashboard ? '' : 'none';
-      if (search) search.style.display = showHomeDashboard ? '' : 'none';
-      if (stats) stats.style.display = showHomeDashboard ? '' : 'none';
-      if (sectionTitle) sectionTitle.style.display = showHomeDashboard ? '' : 'none';
-      if (recentGrid) recentGrid.style.display = showHomeDashboard ? '' : 'none';
+      document.getElementById('firstUseWelcome').style.display = hasItems ? 'none' : 'grid';
+
+
+
+
+
+
+
+
+
+
+
+
       const demoActive = items.some(item => item.isDemo);
       document.querySelectorAll('.demo-toggle-button').forEach(button => {
         const label = button.querySelector('span') || button;
@@ -5952,7 +5973,7 @@
       if (!state.items.some(item => item.isDemo)) return;
       state.items = state.items.filter(item => !item.isDemo);
       state.demoOriginalItems = null;
-      state.forceHomeDashboard = true;
+
       await persistAllMemories();
       navigateTab('home');
       updateGlobalStats();
@@ -5998,8 +6019,10 @@
     }
 
     // --- 8. 应用初始化启动 ---
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     window.addEventListener('DOMContentLoaded', async () => {
-      await initDatabase();
+      const ready = await initDatabase();
+      document.getElementById('localStatus').textContent = ready ? '● IndexedDB 本地存储' : '备用存储模式';
       updateGlobalStats();
       renderHomeDashboard();
     });
