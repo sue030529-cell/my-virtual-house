@@ -2770,26 +2770,6 @@
         <div class="recent-grid" id="homeRecentGrid">
           <!-- 动态注入最近物品 -->
         </div>
-        <div class="welcome-card" id="firstUseWelcome" style="display:none;">
-          <div>
-            <div class="welcome-eyebrow">Welcome home</div>
-            <h3>从一个抽屉开始，<br><em>慢慢记住整个家。</em></h3>
-            <p>忘了放在哪儿，随时问找找。</p>
-            <div class="welcome-actions">
-              <button class="btn btn-primary btn-lg" onclick="navigateTab('scan')">开始记录</button>
-              <button class="btn btn-secondary demo-toggle-button" onclick="toggleSampleWorkspaceData()">查看示例</button>
-            </div>
-          </div>
-          <div class="welcome-preview">
-
-            <strong>第一次使用，只需三步</strong>
-            <div class="welcome-step"><b>01</b><span>拍摄或上传一个收纳空间</span></div>
-            <div class="welcome-step"><b>02</b><span>检查识别到的物品和位置</span></div>
-            <div class="welcome-step"><b>03</b><span>保存后再用一句话查找</span></div>
-          </div>
-          <div class="demo-note">示例与个人记录分开保存。</div>
-        </div>
-        
         </section>
 
       <!-- =====================================================================
@@ -3681,8 +3661,6 @@
 
     function updateGlobalStats() {
       const items = state.items;
-      const hasItems = items.length > 0;
-      document.getElementById('firstUseWelcome').style.display = hasItems ? 'none' : 'grid';
 
 
 
